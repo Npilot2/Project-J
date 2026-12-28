@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "character": "Serial Designation J",
+  "renderer": {
+    "antialias": true,
+    "alpha": true,
+    "max_pixel_ratio": 2.0,
+    "tone_mapping": "ACESFilmic",
+    "exposure": 1.08,
+    "output_color_space": "srgb",
+    "shadow_type": "PCFSoft",
+    "export_width": 512,
+    "export_height": 616
+  },
+  "camera": {
+    "fov_deg": 32.0,
+    "distance": 2.38,
+    "azimuth_deg": -12.0,
+    "elevation_deg": 5.0,
+    "target_y_ratio": 0.55,
+    "auto_fit_height": 1.64,
+    "margin_ratio": 0.08,
+    "near": 0.05,
+    "far": 40.0
+  },
+  "lighting": {
+    "hemisphere": {
+      "sky_color": "#e6eefc",
+      "ground_color": "#262b38",
+      "intensity": 0.68
+    },
+    "key": {
+      "color": "#fff5e6",
+      "intensity": 1.65,
+      "position": [
+        -2.2,
+        3.4,
+        2.8
+      ],
+      "cast_shadow": true,
+      "shadow_map_size": 2048,
+      "shadow_bias": -0.0004,
+      "shadow_normal_bias": 0.02,
+      "shadow_radius": 3.5
+    },
+    "fill": {
+      "color": "#cde1ff",
+      "intensity": 0.56,
+      "position": [
+        2.4,
+        1.5,
+        2.1
+      ]
+    },
+    "rim": {
+      "color": "#ffe79b",
+      "intensity": 1.4,
+      "position": [
+        1.5,
+        2.5,
+        -2.6
+      ]
+    }
+  },
+  "materials": {
+    "coat_fabric": {
+      "color": "#1c202c",
+      "roughness": 0.78,
+      "metalness": 0.06,
+      "env_intensity": 0.55
+    },
+    "coat_lapel": {
+      "color": "#2b3244",
+      "roughness": 0.72,
+      "metalness": 0.08
+    },
+    "hair_silver": {
+      "color": "#dfe5f0",
+      "roughness": 0.42,
+      "metalness": 0.12,
+      "sheen": 0.45
+    },
+    "chassis_metal": {
+      "color": "#cfd6e3",
+      "roughness": 0.3,
+      "metalness": 0.72
+    },
+    "visor_glass": {
+      "color": "#11141d",
+      "roughness": 0.14,
+      "metalness": 0.1,
+      "clearcoat": 0.85
+    },
+    "emissive_eyes": {
+      "intensity": 1.85,
+      "colors": {
+        "idle": "#f6c945",
+        "focus": "#ffd966",
+        "annoyed": "#ff9248",
+        "alert": "#ff4d5a"
+      }
+    }
+  },
+  "backdrop": {
+    "mode": "transparent",
+    "studio_dark_color": "#131722",
+    "studio_light_color": "#dbe3ee",
+    "chroma_key_color": "#010203",
+    "contact_shadow": {
+      "enabled": true,
+      "opacity": 0.38,
+      "radius": 0.52,
+      "blur": 18,
+      "y_offset": 0.002
+    }
+  },
+  "scale": 1.0
+}

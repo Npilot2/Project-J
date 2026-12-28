@@ -1,0 +1,32 @@
+# Secrets & local configuration
+j.env
+*.env
+!j.env.example
+
+# Runtime memory, notes, and automatic backups
+j_memory.json
+j_notes.json
+j_places.json
+*.bak
+*.tmp
+*.before-restore
+
+# Logs, backups, IDE runtime hooks, and runtime directories
+logs/
+backups/
+run/
+.wwebjs_auth/
+.wwebjs_cache/
+.github/modernize/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node.js dependencies
+node_modules/
+
+# Local speech recognition models
+models/

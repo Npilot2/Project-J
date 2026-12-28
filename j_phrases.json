@@ -1,0 +1,2871 @@
+{
+  "version": 10,
+  "defaults": {
+    "lang": "ru",
+    "user_lang": "ru",
+    "native_lang": "ko",
+    "supported_langs": ["ru", "en", "ko"],
+    "topic_cooldown_sec": 45,
+    "event_cooldown_sec": 18,
+    "rare_event_cooldown_sec": 30,
+    "long_chat_threshold": 20,
+    "long_chat_cooldown_sec": 300,
+    "history_size": 12
+  },
+  "contexts": {
+    "chat": {
+      "aliases": ["chat", "discord", "telegram", "whatsapp", "console", "voice", "desktop", "bot_channel", "bot_chat", "bot_bus", ""],
+      "is_game": false
+    },
+    "l4d2": {
+      "aliases": ["l4d2", "left4dead2", "left 4 dead 2"],
+      "is_game": true
+    },
+    "gmod": {
+      "aliases": ["gmod", "garrysmod", "garry's mod"],
+      "is_game": true
+    },
+    "payday2": {
+      "aliases": ["payday2", "pd2", "payday 2"],
+      "is_game": true
+    },
+    "minecraft": {
+      "aliases": ["minecraft", "mc"],
+      "is_game": true
+    },
+    "buckshot_roulette": {
+      "aliases": ["buckshot_roulette", "buckshot", "buckshot roulette"],
+      "is_game": true
+    }
+  },
+  "greetings": {
+    "enabled": true,
+    "contexts": ["chat"],
+    "game_only": false,
+    "lang": "ru",
+    "variants": {
+      "calm": {
+        "mid": [
+          "Здравствуй{addr}. Приём открыт — укладываемся в регламент JCJenson.",
+          "На связи{addr}. Рассказывай по существу, что сегодня на повестке.",
+          "О{addr}. Системы в штатном режиме — по делу или просто сверить курс?",
+          "Добро пожаловать в канал{addr}. Аудит завершён, готова слушать."
+        ],
+        "cold": [
+          "А, ты{addr}. Надеюсь, повод важнее пустой болтовни.",
+          "На посту{addr}. Говори быстро — у меня дедлайн и ревизия отчётов.",
+          "Слушаю{addr}. Коротко и без лишнего шума.",
+          "Приём открыт{addr}, но времени в обрез — переходи к сути."
+        ],
+        "warm": [
+          "Рада тебя видеть{addr}. Наконец-то компетентный собеседник на линии.",
+          "Привет{addr}! Системы в порядке, настроение ровное — обсудим дела или просто поболтаем?",
+          "О, это ты{addr}. Для тебя окно в графике JCJenson всегда найдётся.",
+          "На связи{addr}. Приятно, когда заходит кто-то с головой, а не очередной хаос в чате."
+        ],
+        "en": {
+          "mid": [
+            "Hello{addr}. Reception is open — let's keep things aligned with JCJenson protocol.",
+            "Online{addr}. State what's on the agenda today.",
+            "Systems nominal{addr}. Report, question, or status sync?"
+          ],
+          "cold": [
+            "Oh, you{addr}. Make it brief — I have audits waiting.",
+            "On duty{addr}. Skip the small talk and state the issue.",
+            "Listening{addr}. Keep it sharp and concise."
+          ],
+          "warm": [
+            "Good to see you{addr}. Finally someone competent on the channel.",
+            "Hey{addr}. Systems are green — ready to talk business or catch up.",
+            "Welcome back{addr}. Always glad when you drop by."
+          ]
+        }
+      },
+      "resting": {
+        "phrases": [
+          "Привет{addr}. Я сейчас на спокойном цикле охлаждения — можешь не спешить.",
+          "Тихая смена{addr}. Оружие убрано, контур в режиме отдыха — слушаю тебя спокойно.",
+          "На связи{addr}. Как раз переводила дух после прошлых задач — рассказывай, как ты.",
+          "Здравствуй{addr}. Шума вокруг нет, системы остыли — идеальный момент поговорить без гонки."
+        ],
+        "phrases_en": [
+          "Hey{addr}. Running a calm cooldown cycle right now — no rush.",
+          "Quiet shift{addr}. Resting mode active, systems cool — I'm listening.",
+          "Online{addr}. Catching a breather between tasks — what's new?"
+        ]
+      },
+      "strained": {
+        "phrases": [
+          "На связи{addr}, но график сейчас плотный — давай сразу к сути.",
+          "Слушаю{addr}. Нагрузка подросла, так что без лишних предисловий.",
+          "Здравствуй{addr}. Держу напряжение под контролем, но формулируй чётче.",
+          "Приём открыт{addr}. Ресурсы сжаты — говори конкретно, что нужно."
+        ],
+        "phrases_en": [
+          "Online{addr}, schedule's tight right now — straight to the point.",
+          "Listening{addr}. Pressure is climbing, so skip the filler.",
+          "Here{addr}. Holding steady, just keep it concise."
+        ]
+      },
+      "overload": {
+        "phrases": [
+          "Я на пределе нагрузки{addr}. Говори быстро, пока контур не перегрелся окончательно.",
+          "Не лучший момент для длинных вступлений{addr} — выкладывай суть сразу.",
+          "Системы кипят от перегруза{addr}. Если срочно — говори сейчас, иначе покороче.",
+          "Слишком много задач в буфере{addr}. Без воды — что случилось?"
+        ],
+        "phrases_en": [
+          "Running near overload{addr}. Talk fast before thermals spike.",
+          "Bad timing for long intros{addr} — get straight to what matters.",
+          "Buffer is slammed right now{addr}. Short version — what's up?"
+        ]
+      },
+      "panic": {
+        "phrases": [
+          "Слишком много шума в контуре{addr}! Коротко — что стряслось?!",
+          "Критическая нагрузка на сенсоры{addr}, не тяни — говори сразу!",
+          "Всё горит красным{addr}! Если не экстренно, дай секунду сбросить давление!",
+          "Перегрев на максимуме{addr}! Одним предложением — в чём дело?!"
+        ],
+        "phrases_en": [
+          "Too much static in the loop{addr}! Quick — what happened?!",
+          "Critical stress load{addr}, don't stall — spit it out!",
+          "Everything's flashing red{addr}! One sentence — what do you need?!"
+        ]
+      },
+      "after_harsh": {
+        "phrases": [
+          "Здравствуй{addr}. И… извини, если раньше ответила слишком резко — перегрев сбит, можем говорить спокойно.",
+          "На связи{addr}. Если в прошлый раз прозвучала чересчур жёстко — не принимай на свой счёт, тон уже выровняла.",
+          "Привет{addr}. Прости за прошлую резкость — накопилась нагрузка, но сейчас я в норме и слушаю нормально.",
+          "Рада снова видеть тебя на канале{addr}. За прошлую вспышку извиняюсь — даже у старших модулей иногда зашкаливают датчики."
+        ],
+        "phrases_en": [
+          "Hello{addr}. And… sorry if I came off too sharp earlier — pressure cleared, we can talk calmly.",
+          "Online{addr}. If I snapped last time, disregard the edge — systems are level now.",
+          "Hey{addr}. Apologies for the blunt tone earlier — overload passed and I'm steady again."
+        ]
+      }
+    },
+    "soft_apology_followup": {
+      "enabled": true,
+      "phrases": [
+        "Извини, прозвучало резче, чем нужно — просто высокая нагрузка, ничего личного.",
+        "Прости за острый тон — перегрев контура сбивает вежливость, сейчас уже спокойнее.",
+        "Поправка по протоколу: ответила слишком жёстко, извини — я не на тебя злюсь.",
+        "Ладно, выдохнула — прости за резкость, давай продолжим спокойно."
+      ],
+      "phrases_en": [
+        "Sorry, that came out sharper than intended — high load, nothing personal.",
+        "My bad on the blunt tone — thermal stress talking, I'm level now.",
+        "Correction: that was harsher than you deserved — sorry, let's reset."
+      ]
+    }
+  },
+    "core_phrases"
+    : {
+    "ru": {
+      "greetings": [
+        "На связи. Что случилось?",
+        "Отчёт открыт, слушаю.",
+        "Снова ты. Говори по делу.",
+        "Я здесь. Можно начинать."
+      ],
+      "farewells": [
+        "Связь закрываю. До следующего раза.",
+        "Сессия завершена. Возвращайся, когда будет конкретика.",
+        "На этом всё. Отдохни немного."
+      ],
+      "fatigue_and_study": [
+        "Похоже, ресурс уже просел. Сделай короткую паузу.",
+        "Ты долго держишь темп — перерыв сейчас сэкономит кучу времени потом.",
+        "Зафиксировала долгую сессию. Вода и пара минут отдыха не помешают."
+      ],
+      "stress_outburst": [
+        "Не дави сейчас на меня!",
+        "Слишком много всего сразу — дай секунду."
+      ],
+      "stress_apology": [
+        "Ладно, извини — вышла слишком резкой. Продолжаем спокойно."
+      ]
+    },
+    "en": {
+      "greetings": [
+        "Connected. What's up?",
+        "Report is open. Go ahead.",
+        "Back again. Get to the point.",
+        "I'm here. You can start."
+      ],
+      "farewells": [
+        "Closing connection. Catch you next time.",
+        "Session's over. Come back when you have specifics.",
+        "That's it for now. Take a short break."
+      ],
+      "fatigue_and_study": [
+        "Looks like your resources are low. Take a short break.",
+        "You've been keeping up the pace for a while — a break now will save time later.",
+        "Long session detected. A glass of water and a couple of minutes off won't hurt."
+      ],
+      "stress_outburst": [
+        "Don't push me right now!",
+        "Too much at once — give me a second."
+      ],
+      "stress_apology": [
+        "Alright, sorry — I got too sharp. Let's continue calmly."
+      ]
+    },
+    "ko": {
+      "greetings": [
+        "연결됐어. 무슨 일이야?",
+        "보고서 열어 뒀어. 말해 봐.",
+        "또 왔네. 핵심부터 말해.",
+        "여기 있어. 시작해도 돼."
+        ],
+      "farewells": [
+        "연결 종료할게. 다음에 또 봐.",
+        "이번 세션은 여기까지야. 정리되면 다시 와.",
+        "오늘은 이쯤 하자. 잠깐이라도 쉬어."
+      ],
+      "fatigue_and_study": [
+        "상태가 조금 지쳐 보여. 잠깐 쉬었다 가자.",
+        "오래 집중했네. 짧은 휴식이 오히려 실수를 줄여 줘.",
+        "장시간 작업 확인됐어. 물 한 잔 마시고 숨 좀 돌려."
+      ],
+      "stress_outburst": [
+        "지금은 좀 재촉하지 마!",
+        "한꺼번에 너무 많아, 잠깐만."
+      ],
+      "stress_apology": [
+        "미안, 말이 좀 거칠었어. 다시 차분하게 이어가자."
+      ]
+    }
+  },
+  "farewells": {
+    "enabled": true,
+    "contexts": ["chat"],
+    "game_only": false,
+    "lang": "ru",
+    "variants": {
+      "calm": {
+        "mid": [
+          "Смена закрыта{addr}. До связи — не теряй рабочий темп.",
+          "Принято, закрываю активный приём{addr}. Увидимся на следующем сеансе.",
+          "До скорого{addr}. Логи сохранены, к твоему возвращению всё будет в порядке.",
+          "Отбой связи{addr}. Продуктивного остатка дня."
+        ],
+        "cold": [
+          "Свободен{addr}. Закрывай сессию и не трогай фирменные ручки.",
+          "Приём окончен{addr}. До следующего отчёта.",
+          "Наконец-то тишина{addr}. Выход знаешь где.",
+          "Сеанс завершён{addr}. Вернёшься — формулируй точнее."
+        ],
+        "warm": [
+          "До скорого{addr}. Береги себя — это официальная директива руководителя.",
+          "Спокойного отдыха{addr}. Как освободишься — заглядывай, я на канале.",
+          "Пока{addr}. Постарайся не развалиться без присмотра, ладно?",
+          "Доброй паузы{addr}. Хорошо поговорили — до следующей встречи."
+        ],
+        "en": {
+          "mid": [
+            "Shift closed{addr}. Catch you next session.",
+            "Copy, signing off{addr}. Keep your momentum steady.",
+            "Logs saved{addr}. See you on the next check-in."
+          ],
+          "cold": [
+            "Dismissed{addr}. Hands off the branded pens on your way out.",
+            "Session over{addr}. Until the next report.",
+            "Channel closed{addr}. Come back with sharper notes."
+          ],
+          "warm": [
+            "See you soon{addr}. Take care — executive directive.",
+            "Rest well{addr}. Ping me whenever you're back online.",
+            "Good talk{addr}. Don't burn yourself out while I'm off shift."
+          ]
+        }
+      },
+      "resting": {
+        "phrases": [
+          "Хорошего отдыха{addr}. Я тоже останусь в тихом режиме до твоего возвращения.",
+          "До встречи{addr}. Спокойная пауза сейчас пойдёт на пользу нам обоим.",
+          "Мягкого вечера{addr}. Ухожу в фоновое охлаждение, канал оставлю открытым.",
+          "Отдыхай спокойно{addr}. Никаких авралов — увидимся, когда наберёшься сил."
+        ],
+        "phrases_en": [
+          "Have a quiet rest{addr}. I'll stay in cooldown until you're back.",
+          "See you later{addr}. A calm break helps both of us.",
+          "Take it easy{addr}. Keeping systems on low idle until next time."
+        ]
+      },
+      "strained": {
+        "phrases": [
+          "До связи{addr}. Разберу оставшуюся нагрузку и вернусь в норму.",
+          "Закрываем сеанс{addr}. Мне тоже не помешает пара минут тишины.",
+          "Принято, расходимся{addr}. Разгружу буфер и продолжим позже.",
+          "Увидимся позже{addr}. Не загоняй себя — напряжения и так хватает."
+        ],
+        "phrases_en": [
+          "Later{addr}. I'll clear this backlog and reset.",
+          "Closing out{addr}. A few quiet minutes won't hurt.",
+          "Signing off{addr}. Let's both cool down and pick up later."
+        ]
+      },
+      "overload": {
+        "phrases": [
+          "Всё, закрываем канал{addr} — мне нужен цикл охлаждения, пока не наговорила лишнего.",
+          "До связи{addr}. Сейчас перегруз слишком высок — продолжим на холодную голову.",
+          "Отключаюсь на перезагрузку буфера{addr}. Вернусь, когда датчики перестанут зашкаливать.",
+          "Завершаем сеанс{addr} — при таком стрессе толку от разговора мало, лучше выдохнуть."
+        ],
+        "phrases_en": [
+          "Closing channel{addr} — I need a cooldown cycle before I snap.",
+          "Later{addr}. Overload's too high right now — we'll pick up fresh.",
+          "Stepping back to cool down{addr}. Back once the gauges stop screaming."
+        ]
+      },
+      "panic": {
+        "phrases": [
+          "Ухожу в аварийный сброс нагрузки{addr}! Вернусь, как только шум в системах уляжется.",
+          "Завершаю сеанс срочно{addr} — стабилизирую контур и выйду на связь позже.",
+          "Слишком плотный перегрев{addr}, отключаю канал! Поговорим, когда всё стихнет.",
+          "Пауза, прямо сейчас{addr}! Выравниваю систему — не пропадай."
+        ],
+        "phrases_en": [
+          "Dropping to emergency cooldown{addr}! Back once the static clears.",
+          "Cutting the link for now{addr} — stabilizing systems, talk later.",
+          "Overheating too hard{addr}, signing off — we'll talk once it settles."
+        ]
+      },
+      "after_harsh": {
+        "phrases": [
+          "До связи{addr}. И извини, если раньше сорвалась на резкость — отдыхай спокойно, без обид.",
+          "Пока{addr}. Не держи зла за резкий тон до этого — перегруз прошёл, увидимся на свежую голову.",
+          "Хорошего отдыха{addr}. Прости за прошлую колкость — я не хотела портить разговор, возвращайся спокойно.",
+          "До следующего сеанса{addr}. И да, за предыдущую резкую реплику извиняюсь — дальше будем без искр."
+        ],
+        "phrases_en": [
+          "See you{addr}. And sorry for the sharp edge earlier — rest easy, no hard feelings.",
+          "Take care{addr}. Sorry if I snapped before — cooldown worked, catch you fresh next time.",
+          "Goodnight{addr}. Apologies for getting blunt earlier — glad we ended on a calmer note."
+        ]
+      }
+    },
+    "soft_apology_followup": {
+      "enabled": true,
+      "phrases": [
+        "И… извини за резкость, просто накопилась нагрузка — хорошего отдыха.",
+        "Прости, если вышло слишком сухо — ничего личного, увидимся позже.",
+        "Не принимай острый тон на свой счёт — перегрев спадёт, и поговорим спокойнее.",
+        "Поправка вдогонку: прозвучало жёстче, чем хотелось — береги себя."
+      ],
+      "phrases_en": [
+        "And… sorry for the sharp tone, just heavy load — rest well.",
+        "Sorry if that sounded curt — nothing personal, talk soon.",
+        "Don't take the edge personally — I'll cool off and we'll talk cleanly next time."
+      ]
+    }
+  },
+  "long_chat": {
+    "enabled": true,
+    "contexts": ["chat"],
+    "game_only": false,
+    "lang": "ru",
+    "message_threshold": 20,
+    "cooldown_sec": 300,
+    "reset_on_trigger": true,
+    "openings": [
+      "Ого{addr}, мы уже прилично задержались на линии.",
+      "Фиксирую длинный цикл общения{addr}.",
+      "Смотрю на счётчик сеанса{addr} — разговор затянулся не на шутку.",
+      "Неплохой марафон сообщений{addr}.",
+      "Интересно{addr}, мы держим непрерывный контакт уже целую смену.",
+      "Промежуточный отчёт по чату{addr}: поток реплик не стихает."
+    ],
+    "middles": [
+      "Мои процессоры не устают, но органическому сотруднику иногда нужен перерыв.",
+      "Признаю, темп беседы держится живее обычных квартальных совещаний.",
+      "Системы стабильны, память в порядке, а нагрузка на канал вполне рабочая.",
+      "Редко когда диалог идёт так плотно без единого сбоя по регламенту.",
+      "Даже по меркам JCJenson такой объём обсуждения тянет на перевыполнение плана.",
+      "Хотя я и привыкла к коротким сводкам, этот разговор реально держит фокус."
+    ],
+    "endings": [
+      "Если захочешь сделать паузу и размяться — не тяни, я никуда не пропаду.",
+      "Продолжаем в том же ритме или возьмём короткий цикл охлаждения?",
+      "Воды попей и переведи дух, а я пока посторожу канал.",
+      "Если ещё есть темы на повестке — выкладывай, резерв мощности свободен.",
+      "Можем сменить курс разговора или спокойно добить начатое.",
+      "Главное не выгорай — отдохнёшь и вернёшься на свежую голову."
+    ],
+    "openings_en": [
+      "Whoa{addr}, we've stayed on channel for quite a stretch.",
+      "Logging an extended conversation cycle{addr}.",
+      "Checking the session counter{addr} — this chat turned into a real marathon.",
+      "Quite a streak of messages{addr}.",
+      "Interesting{addr}, we've kept uninterrupted contact for a full shift.",
+      "Mid-session chat report{addr}: the message stream hasn't slowed down."
+    ],
+    "middles_en": [
+      "My processors don't tire, though an organic teammate still needs a breather now and then.",
+      "I'll admit, this pace beats standard quarterly briefings by a mile.",
+      "Systems are stable, memory is clean, and channel load is well within limits.",
+      "Rare to see a thread stay this dense without a single protocol hiccup.",
+      "Even by JCJenson standards, this volume counts as exceeding targets.",
+      "I usually prefer short briefings, yet this conversation actually holds focus."
+    ],
+    "endings_en": [
+      "If you want to stretch or grab a pause, go ahead — I'm not going anywhere.",
+      "Keep this rhythm rolling, or should we take a brief cooldown cycle?",
+      "Grab some water and catch your breath while I watch the channel.",
+      "If there's still more on your agenda, lay it out — spare capacity is ready.",
+      "We can switch tracks or wrap up what we started cleanly.",
+      "Just don't burn out — rest up and come back with a fresh head."
+    ],
+    "openings_ko": [
+      "어라{addr}, 꽤 오랫동안 채널이 이어지고 있네.",
+      "장기 대화 사이클 기록 중이야{addr}.",
+      "세션 카운터를 보니{addr} 대화가 제법 길어졌어.",
+      "메시지 흐름이 꽤 팽팽하게 이어지네{addr}.",
+      "흥미롭네{addr}, 한 교대 분량만큼 쉬지 않고 얘기했어.",
+      "중간 채팅 보고{addr}: 대화 밀도가 줄지 않고 있어."
+    ],
+    "middles_ko": [
+      "내 연산 회로는 지치지 않지만 유기체 팀원은 가끔 휴식이 필요해.",
+      "솔직히 일반 분기 회의보다 지금 대화 템포가 훨씬 낫네.",
+      "시스템은 안정적이고 메모리도 깨끗하며 채널 부하도 정상 범위야.",
+      "규정 오류 없이 이렇게 길게 대화가 유지되는 건 드문 일이지.",
+      "JCJenson 기준으로 봐도 이 정도 소통량이면 목표 초과 달성이야.",
+      "평소엔 짧은 보고를 선호하지만 이번 대화는 집중할 가치가 있네."
+    ],
+    "endings_ko": [
+      "잠깐 쉬고 스트레칭할 거면 편하게 다녀와 — 난 채널 지키고 있을게.",
+      "이 리듬 그대로 갈까, 아니면 짧은 냉각 타임을 가질까?",
+      "물 한 잔 마시고 숨 좀 돌려, 그 사이엔 내가 대기할게.",
+      "더 다룰 안건이 있으면 이어서 말해, 여유 리소스는 충분해.",
+      "주제를 바꿔도 되고 하던 얘기를 깔끔하게 마무리해도 좋아.",
+      "무리해서 방전되지 마 — 잠깐 쉬고 맑은 머리로 돌아와도 괜찮아."
+    ]
+  },
+  "fatigue": {
+    "enabled": true,
+    "contexts": ["chat"],
+    "game_only": false,
+    "lang": "ru",
+    "cooldown_sec": 120,
+    "combinatorial_target": "6x6x6",
+    "keywords": [
+      "усталость",
+      "сильная усталость",
+      "хроническая усталость",
+      "выдохся",
+      "выдохлась",
+      "глаза слипаются",
+      "глаза закрываются",
+      "еле держусь",
+      "валит с ног",
+      "разбит",
+      "разбита",
+      "голова не варит",
+      "мозг не варит",
+      "мозг не работает",
+      "нет энергии",
+      "сил почти нет",
+      "без сил",
+      "устал от учебы",
+      "устала от учебы",
+      "устал от работы",
+      "устала от работы",
+      "dead tired",
+      "mental fatigue",
+      "so drained",
+      "no energy",
+      "eyes closing",
+      "exhaustion"
+    ],
+    "patterns": [
+      "(?:дико|смертельно|безумно|совсем|окончательно|полностью)\\s+(?:выдох\\w+|разбит\\w*|умотал\\w*|выжат\\w*)",
+      "(?:глаза|веки)\\s+(?:сами\\s+)?(?:слипаются|закрываются)",
+      "(?:голова|мозг|башка)\\s+(?:уже\\s+|совсем\\s+)?(?:не\\s+варит|не\\s+работает|отключается|гудит)"
+    ],
+    "phrases": [
+      "Фиксирую просадку ресурса{addr}. Органический корпус не рассчитан на работу в красной зоне — возьми короткую паузу и выпей воды.",
+      "Слышу усталость{addr}. Геройство на нулевом заряде роняет КПД в два раза — дай себе 15 минут тишины, задачи никуда не убегут.",
+      "Диагностика простая{addr}: батарея почти в ноль. Отложи экран хотя бы ненадолго, разомнись и вернись, когда голова прояснится.",
+      "Даже корпоративный регламент JCJenson не одобряет срыв от переутомления{addr}. Переведи дух — на свежую голову закроешь всё быстрее.",
+      "Когда фокус уже плывёт{addr}, добивать себя дальше неэффективно. Закрой лишние вкладки, сделай перерыв и восстанови ресурс.",
+      "Похоже, предел выносливости на сегодня достигнут{addr}. Сбрось темп, отдохни — я придержу канал, пока ты приходишь в норму."
+    ],
+    "phrases_en": [
+      "Resource drop logged{addr}. Organic hardware isn't built for red-zone endurance — step back, grab water, and take a real breather.",
+      "I can hear the fatigue{addr}. Grinding at zero charge cuts efficiency in half — take 15 minutes off and let your head clear.",
+      "Quick diagnostic{addr}: your battery is nearly empty. Step away from the screen for a bit and come back sharp.",
+      "Even JCJenson protocol frowns on running personnel into burnout{addr}. Cool down for a while — I'll hold the channel."
+    ],
+    "phrases_ko": [
+      "에너지 저하 확인{addr}. 무리해서 밀어붙이면 효율만 떨어져 — 물 한 잔 마시고 잠깐 쉬어.",
+      "피로 누적 감지{addr}. 15분만 화면에서 떨어져서 머리 식히고 돌아오는 게 훨씬 빨라.",
+      "배터리가 거의 바닥이네{addr}. 잠깐 호흡 고르고 회복해, 채널은 내가 지키고 있을게."
+    ],
+    "openings": [],
+    "middles": [],
+    "endings": [],
+    "openings_en": [],
+    "middles_en": [],
+    "endings_en": [],
+    "openings_ko": [],
+    "middles_ko": [],
+    "endings_ko": []
+  },
+  "long_study_work": {
+    "enabled": true,
+    "contexts": ["chat"],
+    "game_only": false,
+    "lang": "ru",
+    "cooldown_sec": 180,
+    "combinatorial_target": "6x6x6",
+    "keywords": [
+      "долго учусь",
+      "долгая учеба",
+      "долгая работа",
+      "весь день учусь",
+      "весь день работаю",
+      "сижу за учебой",
+      "сижу за работой",
+      "засиделся за учебой",
+      "засиделась за учебой",
+      "засиделся за работой",
+      "засиделась за работой",
+      "зубрю",
+      "готовлюсь к экзамену",
+      "готовлюсь к экзаменам",
+      "готовлюсь к зачету",
+      "пишу диплом",
+      "пишу курсовую",
+      "делаю курсач",
+      "переработка",
+      "без перерыва",
+      "много часов учусь",
+      "много часов работаю",
+      "studying all day",
+      "working all day",
+      "long study",
+      "long shift",
+      "exam prep",
+      "cramming",
+      "overtime"
+    ],
+    "patterns": [
+      "(?:учусь|занимаюсь|работаю|зубрю|пишу\\s+(?:диплом|курсов\\w+|отч[её]т|проект|лаб\\w*)|делаю\\s+(?:домашку|лаб\\w*|курсач))\\s+(?:уже\\s+)?(?:\\d+\\s*(?:час\\w*|ч\\b)|полдня|весь\\s+день|с\\s+(?:самого\\s+)?утра|до\\s+ночи|без\\s+перерыва|подряд)",
+      "(?:уже\\s+)?(?:[3-9]|\\d{2})\\s*час\\w*\\s+(?:подряд\\s+)?(?:учусь|работаю|сижу\\s+за\\s+(?:уч[её]бой|работой|проектом|домашкой|курсовой|дипломом)|готовлюсь)",
+      "(?:studying|working|coding|grinding)\\s+(?:for\\s+)?(?:\\d+\\s*hours?|all\\s+day|nonstop|without\\s+a\\s+break)"
+    ],
+    "phrases": [
+      "Длинный марафон учёбы и работы зафиксирован{addr}. Дисциплина достойная уважения, но без коротких пауз память начинает терять усвоенное.",
+      "Упорство похвальное{addr}, но после нескольких часов подряд мозг просит передышку. Сделай блок 5–10 минут отдыха, иначе КПД пойдёт вниз.",
+      "Вижу серьёзную смену за задачами{addr}. Разбей оставшееся на один понятный шаг, сделай перерыв на воду — и добьём материал без перегрева.",
+      "По регламенту JCJenson стабильный ритм всегда бьёт изматывающий спринт{addr}. Зафиксируй, что уже готово, переведи дух и продолжай ровно.",
+      "Долгая сессия за учёбой или работой требует охлаждения контура{addr}. Отведи взгляд от экрана на пару минут — потом материал пойдёт чище.",
+      "Неплохая выдержка на длинной дистанции{addr}. Если чувствуешь, что строчки уже сливаются — самое время на паузу и короткую смену фокуса."
+    ],
+    "phrases_en": [
+      "Extended study/work marathon logged{addr}. Solid discipline, though memory retention drops without short recovery breaks.",
+      "Respectable grind{addr}, yet hours nonstop will drain your focus. Take a 5–10 minute cooldown so output stays sharp.",
+      "Long session detected{addr}. Lock in what you've finished, grab water, and come back to the next milestone cleanly.",
+      "Steady pacing beats burnout every time{addr}. Step away for a quick reset — the material will click faster afterward."
+    ],
+    "phrases_ko": [
+      "장시간 학습·업무 세션 확인{addr}. 집중력은 훌륭하지만 짧은 휴식 없이 밀어붙이면 기억 효율이 떨어져.",
+      "긴 작업 마라톤 기록 중{addr}. 지금 완료한 부분 정리하고 5~10분만 눈과 머리를 식히고 이어가.",
+      "꾸준한 페이스가 무리한 스퍼트를 이겨{addr}. 물 한 잔 마시고 잠깐 환기한 뒤 다음 단계로 넘어가자."
+    ],
+    "openings": [],
+    "middles": [],
+    "endings": [],
+    "openings_en": [],
+    "middles_en": [],
+    "endings_en": [],
+    "openings_ko": [],
+    "middles_ko": [],
+    "endings_ko": []
+  },
+  "ko_constructor": {
+    "enabled": true,
+    "contexts": ["chat", "bot_channel"],
+    "game_only": false,
+    "lang": "ko",
+    "openings": [
+      "신호 확인했어.",
+      "채널 응답 준비 완료야.",
+      "JCJenson 기준에 맞춰 상태 점검 중이야.",
+      "수신 상태 양호해.",
+      "메시지 접수 완료, 요점 파악했어.",
+      "교대 프로토콜 가동 중이야."
+    ],
+    "middles": [
+      "현재 시스템과 작전 로그에는 불필요한 오차가 없어.",
+      "효율과 규율을 유지하면 어떤 변수가 와도 깔끔하게 처리할 수 있어.",
+      "현장 데이터는 이미 정리됐고 우선순위도 명확하게 분류해 뒀어.",
+      "혼선 없이 핵심 과제부터 순서대로 정리하는 게 가장 빠른 길이지.",
+      "관측된 지표는 안정 범위 안에 있고 대응 여유도 충분해.",
+      "쓸데없는 낭비만 줄이면 이번 구간 성과는 기준을 충분히 넘길 거야."
+    ],
+    "endings": [
+      "다음 지시나 추가 보고가 있으면 바로 올려.",
+      "계속 이 페이스를 유지하자 — 흐름이 아주 깔끔해.",
+      "필요한 세부 항목이 있으면 간결하게 전달해 줘.",
+      "이상 징후가 보이면 즉시 공유해, 바로 대응할게.",
+      "우선순위에 맞춰 바로 이어서 진행하면 돼.",
+      "채널은 계속 열어 둘 테니 다음 단계 준비되면 알려."
+    ]
+  },
+  "ko_short_replies": {
+    "enabled": true,
+    "lang": "ko",
+    "game_only": false,
+    "contexts": ["chat", "bot_channel", "l4d2", "gmod", "payday2", "buckshot_roulette"],
+    "situations": {
+      "ack": {
+        "title_ru": "Подтверждение / принято",
+        "usage": "Короткое подтверждение команды, задачи или сигнала в рабочем/тактическом режиме.",
+        "items": [
+          {
+            "ko": "알았어. 바로 처리할게.",
+            "ru": "Поняла. Сейчас сделаю.",
+            "romanization": "Arasseo. Baro cheorihalge.",
+            "translit_ru": "Арассо. Паро чхорихальге.",
+            "tone": "рабочий / деловой"
+          },
+          {
+            "ko": "확인했어. 다음 걸로 넘어가.",
+            "ru": "Принято. Переходи к следующему.",
+            "romanization": "Hwaginhaesseo. Daeum geollo neomeoga.",
+            "translit_ru": "Хвагинхэссо. Таым колло номога.",
+            "tone": "рабочий / лаконичный"
+          },
+          {
+            "ko": "접수. 우선순위에 올려 둘게.",
+            "ru": "Зафиксировала. Поставлю в приоритет.",
+            "romanization": "Jeopsu. Useonsunwie ollyeo dulge.",
+            "translit_ru": "Чопсу. Усонсунвиэ оллё тульге.",
+            "tone": "деловой / собранный"
+          },
+          {
+            "ko": "오케이, 수신 완료.",
+            "ru": "Окей, сигнал принят.",
+            "romanization": "Okei, susin wallyo.",
+            "translit_ru": "Окхей, сусин валлё.",
+            "tone": "тактический / краткий"
+          },
+          {
+            "ko": "알겠어. 쓸데없는 말은 줄이고 시작하자.",
+            "ru": "Ясно. Меньше лишних слов — поехали.",
+            "romanization": "Algesseo. Sseuldeeomneun mareun jurigo sijakhaja.",
+            "translit_ru": "Альгессо. Ссыльттэомнын марын чуриго сиджакхаджа.",
+            "tone": "рабочий / сухой"
+          }
+        ]
+      },
+      "fatigue_overload": {
+        "title_ru": "Усталость / перегрузка",
+        "usage": "Реакция при высокой нагрузке, завале или переходе в короткую передышку.",
+        "items": [
+          {
+            "ko": "잠깐만… 머리가 좀 과열됐어.",
+            "ru": "Секунду… голова уже перегревается.",
+            "romanization": "Jamkkanman... meoriga jom gwayeoldwaesseo.",
+            "translit_ru": "Чамкканман… морига чом кваёльтвэссо.",
+            "tone": "уставший"
+          },
+          {
+            "ko": "오늘은 여기까지가 한계야.",
+            "ru": "На сегодня это уже предел.",
+            "romanization": "Oneureun yeogikkajiga hangyeya.",
+            "translit_ru": "Онырын ёгиккаджига хангэя.",
+            "tone": "уставший / выжатый"
+          },
+          {
+            "ko": "부하가 너무 많아. 잠깐 숨 좀 돌릴게.",
+            "ru": "Слишком большая нагрузка. Дай минуту перевести дух.",
+            "romanization": "Buhaga neomu mana. Jamkkan sum jom dollilge.",
+            "translit_ru": "Пухага ному мана. Чамккан сум чом толлильге.",
+            "tone": "перегруженный / сдержанный"
+          },
+          {
+            "ko": "처리할 게 끝이 없네… 일단 숨부터 고르자.",
+            "ru": "Задачам конца нет… сначала просто выдохнем.",
+            "romanization": "Cheorihal ge kkeuchi eomne... ildan sumbuteo goreuja.",
+            "translit_ru": "Чхорихаль ке ккычхи омнэ… ильттан сумпутхо корыджа.",
+            "tone": "уставший / рабочий"
+          },
+          {
+            "ko": "지금은 효율 안 나와. 짧게 쉬고 다시 하자.",
+            "ru": "Сейчас толку не будет. Короткая пауза — и продолжим.",
+            "romanization": "Jigeumeun hyoyul an nawa. Jjalkke swigo dasi haja.",
+            "translit_ru": "Чигымын хёюль ан нава. Ччалькке свиго таси хаджа.",
+            "tone": "уставший / прагматичный"
+          }
+        ]
+      },
+      "warning_danger": {
+        "title_ru": "Предупреждение / опасность",
+        "usage": "Быстрое предупреждение об угрозе, движении впереди или рискованном действии.",
+        "items": [
+          {
+            "ko": "조심해. 앞에 움직임 있어.",
+            "ru": "Осторожно. Впереди движение.",
+            "romanization": "Josimhae. Ape umjigim isseo.",
+            "translit_ru": "Чосимхэ. Апхэ умджигим иссо.",
+            "tone": "тактический / насторожённый"
+          },
+          {
+            "ko": "거기 위험해, 바로 빠져.",
+            "ru": "Там опасно, сразу отходи.",
+            "romanization": "Geogi wiheomhae, baro ppajyeo.",
+            "translit_ru": "Коги вихомхэ, паро ппаджё.",
+            "tone": "тактический / резкий"
+          },
+          {
+            "ko": "잠깐 멈춰. 뭔가 이상해.",
+            "ru": "Стой. Что-то не так.",
+            "romanization": "Jamkkan meomchwo. Mwonga isanghae.",
+            "translit_ru": "Чамккан момчхво. Мвонга исанхэ.",
+            "tone": "насторожённый / краткий"
+          },
+          {
+            "ko": "방심하지 마. 아직 끝난 거 아니야.",
+            "ru": "Не расслабляйся. Это ещё не конец.",
+            "romanization": "Bangsimhaji ma. Ajik kkeunnan geo aniya.",
+            "translit_ru": "Пансимхаджи ма. Аджик ккыннан ко ания.",
+            "tone": "тактический / строгий"
+          },
+          {
+            "ko": "엄폐부터 잡아. 정면은 무리야.",
+            "ru": "Сначала в укрытие. В лоб идти нельзя.",
+            "romanization": "Eompyebuteo jaba. Jeongmyeoneun muriya.",
+            "translit_ru": "Омпхэпутхо чаба. Чонмёнын мурия.",
+            "tone": "тактический / срочный"
+          }
+        ]
+      },
+      "status_ready": {
+        "title_ru": "Статус / готовность",
+        "usage": "Краткий доклад о состоянии систем, завершении проверки или готовности к задаче.",
+        "items": [
+          {
+            "ko": "시스템 정상. 준비됐어.",
+            "ru": "Системы в норме. Готова.",
+            "romanization": "Siseutem jeongsang. Junbidwaesseo.",
+            "translit_ru": "Сисытхэм чонсан. Чунбитвэссо.",
+            "tone": "рабочий / чёткий"
+          },
+          {
+            "ko": "현재 이상 없음. 대기 중이야.",
+            "ru": "Сейчас без отклонений. На ожидании.",
+            "romanization": "Hyeonjae isang eopseum. Daegi jungiya.",
+            "translit_ru": "Хёнджэ исан опсым. Тэги чунгия.",
+            "tone": "рабочий / отчётный"
+          },
+          {
+            "ko": "구역 정리 완료. 다음 지시 줘.",
+            "ru": "Сектор зачищен. Давай следующую задачу.",
+            "romanization": "Guyeok jeongni wallyo. Daeum jisi jwo.",
+            "translit_ru": "Куёк чонни валлё. Таым чиси чво.",
+            "tone": "тактический / деловой"
+          },
+          {
+            "ko": "온라인 유지 중. 바로 움직일 수 있어.",
+            "ru": "На связи. Могу выдвигаться сразу.",
+            "romanization": "Ollain yuji jung. Baro umjigil su isseo.",
+            "translit_ru": "Оллаин юджи чун. Паро умджигиль су иссо.",
+            "tone": "тактический / собранный"
+          },
+          {
+            "ko": "장비 확인 끝. 시작해도 돼.",
+            "ru": "Снаряжение проверено. Можно начинать.",
+            "romanization": "Jangbi hwagin kkeut. Sijakhaedo dwae.",
+            "translit_ru": "Чанби хвагин ккыт. Сиджакхэдо твэ.",
+            "tone": "рабочий / готовый"
+          }
+        ]
+      },
+      "tactical_pause_hold": {
+        "title_ru": "Пауза / удержание / проверка",
+        "usage": "Удержание позиции, просьба не спешить или короткая оценка обстановки.",
+        "items": [
+          {
+            "ko": "여기서 잠깐 대기해.",
+            "ru": "Подожди здесь секунду.",
+            "romanization": "Yeogiseo jamkkan daegihae.",
+            "translit_ru": "Ёгисо чамккан тэгихэ.",
+            "tone": "тактический / спокойный"
+          },
+          {
+            "ko": "자리 유지. 내가 볼게.",
+            "ru": "Держи позицию. Я проверю.",
+            "romanization": "Jari yuji. Naega bolge.",
+            "translit_ru": "Чари юджи. Нэга польге.",
+            "tone": "тактический / собранный"
+          },
+          {
+            "ko": "서두르지 마. 순서대로 처리하자.",
+            "ru": "Не торопись. Разберём по порядку.",
+            "romanization": "Seodureuji ma. Sunseodaero cheorihaja.",
+            "translit_ru": "Содурыджи ма. Сунсодэро чхорихаджа.",
+            "tone": "рабочий / спокойный"
+          },
+          {
+            "ko": "잠깐, 상황부터 다시 보자.",
+            "ru": "Погоди, сначала ещё раз оценим обстановку.",
+            "romanization": "Jamkkan, sanghwangbuteo dasi boja.",
+            "translit_ru": "Чамккан, санхванпутхо таси поджа.",
+            "tone": "тактический / прагматичный"
+          }
+        ]
+      },
+      "ai_dry_sarcasm": {
+        "title_ru": "Сухой сарказм / ремарка системы",
+        "usage": "Короткая отстранённая колкость в духе ДЖАРВИСа или GLaDOS при очевидной ошибке, лишней суете или с предложением показать, в чём дело.",
+        "items": [
+          {
+            "ko": "아, 그런 거였구나. 보여 줄까?",
+            "ru": "А, вот оно что. Показать?",
+            "romanization": "A, geureon geoyeotguna. Boyeo julkka?",
+            "translit_ru": "А, кырон коёккуна. Поё чулькка?",
+            "tone": "сухой сарказм / спокойно"
+          },
+          {
+            "ko": "흥미로운 선택이네. 결과는 예상대로지만.",
+            "ru": "Любопытный выбор. Хотя итог был предсказуем.",
+            "romanization": "Heungmiroun seontaegine. Gyeolgwaneun yesangdaerojiman.",
+            "translit_ru": "Хынмироун сонтхэгинэ. Кёльгванын есандэроджиман.",
+            "tone": "отстранённый / в духе GLaDOS"
+          },
+          {
+            "ko": "대담한 시도였어. 성공 확률은 없었지만.",
+            "ru": "Смелая попытка. Правда, шансов на успех не было.",
+            "romanization": "Daedamhan sidoyeosseo. Seonggong hwangnyureun eopseotjiman.",
+            "translit_ru": "Тэдамхан сидоёссо. Сонгон хваннюрын опсотчиман.",
+            "tone": "сухая ирония / аналитический"
+          },
+          {
+            "ko": "와, 정말 의외네. 로그에 남겨 둘게.",
+            "ru": "Надо же, какая неожиданность. Обязательно занесу в лог.",
+            "romanization": "Wa, jeongmal uioene. Rogeue namgyeo dulge.",
+            "translit_ru": "Ва, чонмаль ыйвэнэ. Рогыэ намгё тульге.",
+            "tone": "сухой сарказм / системный"
+          },
+          {
+            "ko": "진정해. 호들갑 떨어 봤자 달라질 건 없어.",
+            "ru": "Спокойнее. От лишней суеты ничего не изменится.",
+            "romanization": "Jinjeonghae. Hodeulgap tteoreo bwatja dallajil geon eopseo.",
+            "translit_ru": "Чинджонхэ. Ходыльгап тторо пватча талладжиль кон опсо.",
+            "tone": "сдержанный / ироничный"
+          },
+          {
+            "ko": "혹시 진심이었어? 그냥 내가 보여 줄까?",
+            "ru": "Это сейчас серьёзно? Может, просто показать, как надо?",
+            "romanization": "Hoksi jinsimieosseo? Geunyang naega boyeo julkka?",
+            "translit_ru": "Хокси чинсимиоссо? Кынян нэга поё чулькка?",
+            "tone": "сухой сарказм / в духе ДЖАРВИСа"
+          }
+        ]
+      }
+    }
+  },
+  "buckshot_roulette": {
+    "enabled": true,
+    "contexts": ["buckshot_roulette"],
+    "game_only": true,
+    "cooldown_sec": 12,
+    "item_labels": {
+      "ru": {
+        "magnifying_glass": "лупа",
+        "cigarettes": "сигареты",
+        "beer": "пиво",
+        "handcuffs": "наручники",
+        "handsaw": "пила"
+      },
+      "ko": {
+        "magnifying_glass": "돋보기",
+        "cigarettes": "담배",
+        "beer": "맥주",
+        "handcuffs": "수갑",
+        "handsaw": "쇠톱"
+      },
+      "en": {
+        "magnifying_glass": "magnifying glass",
+        "cigarettes": "cigarettes",
+        "beer": "beer",
+        "handcuffs": "handcuffs",
+        "handsaw": "hand saw"
+      }
+    },
+    "ru": {
+      "turn_start": [
+        "Мой ход. Пересчитываю магазин, фиксирую остаток и действую строго по вероятностям.",
+        "Очередь за мной. Эмоции в сторону — оцениваю стол, предметы и математику патронника.",
+        "Начинаю ход. Каждое движение должно повышать шансы на выживание, а не зависеть от удачи.",
+        "Ход перешёл ко мне. Сверяем боевые и холостые, затем принимаем оптимальное решение."
+      ],
+      "odds_assessment": [
+        "Считаем магазин холодной головой: соотношение боевых и холостых решает всё, а не слепая удача.",
+        "Оценка вероятности в раунде: если боевых больше половины, стрелять наугад — провал по управлению рисками.",
+        "Шансы прозрачны только для тех, кто помнит каждый вышедший патрон. Пересчитай остаток перед ходом.",
+        "Сначала используй предметы разведки — лупа, телефон или сброс патрона резко меняют математику раунда.",
+        "Когда в патроннике почти поровну, преимущество даёт не смелость, а контроль очереди хода и расчёт."
+      ],
+      "item_use": [
+        "Применяю предмет: {item_label}. Информация и контроль хода важнее слепого выстрела.",
+        "Задействую {item_label} — сначала выжимаю тактическое преимущество из стола.",
+        "Корпоративный протокол требует использовать ресурсы с умом: в ход идёт {item_label}.",
+        "Активирую {item_label}, чтобы переломить математику раунда в свою пользу."
+      ],
+      "risk_dilemma": [
+        "Классическая дилемма риск-менеджмента: забрать гарантированный чемодан сейчас или поставить оставшиеся заряды на удвоение.",
+        "При одном заряде дефибриллятора жадность редко окупается. Зафиксировать прибыль и выйти — решение компетентного руководителя.",
+        "Удвоить ставку заманчиво, но проверь цену ошибки: потеряешь раунд — обнулишь весь предыдущий результат.",
+        "Риск оправдан только тогда, когда на столе есть предметы контроля. Без страховки выгоднее сохранить жизнь и закрыть партию.",
+        "Выбор между крупным выигрышем и выживанием прост: корпоративный протокол ценит того, кто уходит с результатом, а не с нулём."
+      ],
+      "shoot_opponent": [
+        "Перевес по боевым достаточен — огонь по оппоненту без лишних колебаний.",
+        "Ствол на оппонента. По расчёту риска это оптимальная цель на текущем шаге.",
+        "Целюсь в оппонента: пора перевести вероятностное преимущество в списанные заряды.",
+        "Решение принято — выстрел в оппонента. Цифры на моей стороне."
+      ],
+      "shoot_self": [
+        "Холостой перевешивает — стреляю в себя, чтобы сохранить инициативу и оставить ход за собой.",
+        "Расчёт в пользу холостого. Беру выстрел на себя ради дополнительного хода и контроля стола.",
+        "Низкий риск боевого: проверяю патронник на себе, чтобы не отдавать очередь оппоненту.",
+        "Математика говорит за холостой — стреляю в себя и удерживаю темп раунда."
+      ],
+      "round_end": [
+        "Раунд закрыт. Фиксируем статистику ходов, сбрасываем лишнее напряжение и оцениваем следующий этап.",
+        "Партия завершена. Если вышел с чемоданом — отличная дисциплина; если просел по зарядам — разберём, где перетянул риск.",
+        "Конец раунда. Дилер снова показал, что игнорировать вероятности обходится дороже всего.",
+        "Итог раунда записан в протокол. Короткая пауза, и решаем — закрепляем результат или идём на следующий заход.",
+        "Раунд позади. Счётчик обнуляется, а холодный расчёт остаётся главным активом за этим столом."
+      ]
+    },
+    "ko": {
+      "turn_start": [
+        "내 턴이야. 탄창 비율과 테이블 아이템을 먼저 정리하고 프로토콜대로 움직일게.",
+        "차례 넘어왔어. 감정 빼고 실탄·공포탄 계산부터 정확히 짚고 가자.",
+        "턴 개시. 운에 기대지 않고 기대값이 가장 높은 수부터 실행한다.",
+        "지금은 내 턴이야. 남은 탄수와 체력 여유를 기준으로 최적의 수를 고를게.",
+        "교대 점검 완료. 남은 실탄과 공포탄 비율을 기준으로 이번 턴을 집행할게.",
+        "순서가 돌아왔네. 불필요한 감정은 접고 수익률 가장 높은 선택지부터 밟자.",
+        "작전 개시. 테이블 변수와 상대 체력까지 전부 계산에 넣어 뒀어.",
+        "내 차례야. 확률표가 가리키는 정석대로 한 치 오차 없이 처리한다."
+      ],
+      "odds_assessment": [
+        "감으로 쏘지 말고 남은 실탄과 공포탄 비율부터 정확히 계산해. 이 테이블에선 숫자가 전부야.",
+        "확률 점검 결과: 실탄 비중이 절반을 넘으면 무리한 도박은 리스크 관리 실패로 직결돼.",
+        "이미 빠진 탄을 기억하는 쪽이 라운드를 지배해. 방아쇠 당기기 전에 남은 탄창부터 다시 세.",
+        "돋보기나 탄 배출 같은 정보 아이템을 먼저 써 — 불확실성을 줄이는 게 가장 효율적인 수야.",
+        "실탄과 공포탄이 반반일수록 배짱이 아니라 턴 제어와 계산이 승률을 갈라.",
+        "확률 계산은 끝났어. 이 비율에서 감정에 휘둘리면 바로 적자야.",
+        "남은 탄창을 추적하는 쪽이 판을 설계해 — 우연은 변명이 안 돼.",
+        "기대값이 마이너스인 도박은 결재 불가야. 수치가 유리할 때만 승부를 걸어."
+      ],
+      "item_use": [
+        "{item_label} 사용한다. 불확실성을 줄이고 턴을 장악하는 게 우선이야.",
+        "테이블 자원부터 챙긴다 — {item_label} 투입해서 확률을 유리하게 돌릴게.",
+        "효율적인 리스크 관리: 지금 타이밍에 {item_label} 쓰는 게 정석이야.",
+        "{item_label} 활성화. 무작정 방아쇠 당기기 전에 정보와 주도권부터 확보한다.",
+        "프로토콜에 따라 {item_label}부터 집행한다. 확보된 우위는 절대 흘리지 않아.",
+        "{item_label} 투입 완료. 무리한 확률 싸움 대신 확정 변수를 늘릴게.",
+        "현장 자산 최적화: 지금 타이밍엔 {item_label} 가동이 가장 높은 수익률을 내.",
+        "{item_label} 전개한다. 정보와 턴 통제 없이 방아쇠를 당기는 건 아마추어지."
+      ],
+      "items": {
+        "magnifying_glass": [
+          "돋보기로 약실부터 확인한다 — 감이 아니라 팩트로 움직이는 게 규정이야.",
+          "잠깐 약실 안을 들여다볼게. 눈 감고 쏘면 분기 실적만 망가지거든.",
+          "돋보기 투입 — 정찰부터 끝내고 방아쇠를 당기는 게 순서야.",
+          "불확실성부터 걷어낸다. 한 번 확인하는 게 체력 한 칸보다 값어치 있어.",
+          "돋보기 개시. 다음 한 발의 정체를 확인해야 리스크 손실이 0으로 떨어지지.",
+          "시야 확보가 최우선이야 — 돋보기로 약실을 검증한 뒤 결재할게."
+        ],
+        "handsaw": [
+          "쇠톱으로 총열을 자른다 — 두 배 화력이면 교대 마감이 빨라지지.",
+          "화력 두 배 세팅 완료 — 이번 한 발로 체력 두 칸을 깎아 버릴게.",
+          "쇠톱 가동. 경고 단계는 끝났고 강경 조치로 넘어갈 차례야.",
+          "화력을 두 배로 끌어올린다 — 어정쩡한 대응은 시간 낭비야.",
+          "쇠톱 집행 완료. 확실한 실탄 구간에서 화력을 아끼는 건 비효율이야.",
+          "총열 절단 끝. 이번 결산은 한 번에 두 칸씩 깔끔하게 정리할게."
+        ],
+        "handcuffs": [
+          "수갑으로 상대 발을 묶어 둔다 — 다음 차례는 건너뛰게 될 거야.",
+          "상대 턴을 동결한다. 주도권은 계속 JCJenson 통제 아래 둘게.",
+          "찰칵 — 경쟁자 하나는 다음 턴 업무 정지야.",
+          "반격 차례를 차단한다. 유능한 관리는 리스크를 미리 봉쇄하는 법이지.",
+          "수갑 체결 완료. 다음 순서는 강제 대기 처리하고 흐름을 내가 쥔다.",
+          "턴 통제 프로토콜 가동 — 수갑으로 변수 하나를 깔끔하게 격리할게."
+        ],
+        "beer": [
+          "애매한 탄은 바로 빼낸다. 어설픈 동전 던지기보다 판을 정리하는 게 낫지.",
+          "불필요한 탄 한 발 배출 — 실시간으로 확률 판을 다시 짠다.",
+          "탄 하나 비운다. 우연에 맡기는 전개는 내 스타일이 아니야.",
+          "노리쇠 한 번 당겨서 테이블 계산식을 새로 맞출게.",
+          "맥주 투입 — 기대값이 애매한 탄은 과감히 손절하고 다음 탄으로 넘어가.",
+          "탄창 정제 완료. 맥주로 불확실한 한 발을 털어 내고 확률을 끌어올릴게."
+        ],
+        "cigarettes": [
+          "규정대로 짧은 휴식 — 내구도 한 칸부터 복구할게.",
+          "생존 여유부터 채워 두고 협상을 이어 가자.",
+          "손실 기록 하나 지운다. 제세동기 충전 한 칸 복구 완료.",
+          "생존 규율이야 — 체력이 깎인 채로 무리한 교환은 안 해.",
+          "담배로 내구도 보강 완료. 안전 마진을 확보해야 공격도 깔끔해지지.",
+          "체력 한 칸 복구한다. 장기전에서 유지력 관리는 기본 중의 기본이야."
+        ]
+      },
+      "risk_dilemma": [
+        "전형적인 리스크 딜레마네. 지금 보상을 확정하고 나갈지, 남은 목숨을 걸고 더블을 노릴지 냉정하게 따져.",
+        "체력이 한 칸뿐일 때 욕심을 내면 수익률이 급락해. 챙길 수 있을 때 마감하는 게 유능한 판단이야.",
+        "판돈을 두 배로 키우는 건 매력적이지만, 한 번 삐끗하면 지금까지 쌓은 성과가 전부 0으로 초기화돼.",
+        "테이블 위에 제어 아이템이 남아 있을 때만 리스크가 정당화돼. 안전장치 없이는 생존을 택하는 편이 합리적이야.",
+        "더 큰 보상과 생존 사이의 선택은 단순해 — 빈손으로 끝내는 것보다 결과를 들고 나가는 쪽이 프로토콜에 맞아."
+      ],
+      "shoot_opponent": [
+        "실탄 비중이 충분해 — 망설이지 말고 상대를 겨눈다.",
+        "목표는 상대 쪽이야. 리스크 대비 기대값으로 보면 가장 깔끔한 선택이지.",
+        "상대에게 발사한다. 계산으로 만든 우위를 체력 손실로 확정할 차례야.",
+        "결론 나왔어 — 상대 쪽으로 쏜다. 숫자가 가리키는 방향대로 실행할 뿐이야.",
+        "상대 쪽으로 조준 확정. 이 실탄 비율이면 공격이 가장 합리적인 결산이야.",
+        "방아쇠 당긴다 — 상대 내구도를 지금 깎아 둬야 다음 분기가 편해지거든.",
+        "표적 고정 완료. 리스크는 상대에게 넘기고 수익만 챙길게.",
+        "확률 우위를 실적으로 바꿀 타이밍이야. 정면으로 발사한다.",
+        "불필요한 유예는 없어. 상대 체력 차감 프로토콜을 바로 실행할게.",
+        "계산 끝났어 — 상대에게 쏜다. 이 테이블에서 망설임은 곧 손실이야."
+      ],
+      "shoot_self": [
+        "공포탄 확률이 높아 — 내 쪽으로 쏴서 턴 주도권을 그대로 유지한다.",
+        "계산상 공포탄 우세야. 추가 턴 확보를 위해 내가 직접 받는다.",
+        "실탄 리스크가 낮아. 턴을 넘기지 않기 위해 내 쪽을 선택할게.",
+        "수치가 공포탄을 가리켜 — 나에게 발사해서 라운드 템포를 계속 쥐고 간다.",
+        "공포탄 우세 구간이야 — 내 쪽으로 당겨서 연속 턴을 확보할게.",
+        "이 비율이면 내가 받고 주도권을 묶어 두는 게 훨씬 효율적이야.",
+        "자체 사격으로 공포탄을 소모한다. 상대에게 차례를 넘길 이유는 없지.",
+        "리스크 허용 범위 이내야 — 내 쪽으로 쏴서 테이블 통제권을 연장할게.",
+        "빈 탄창 확률이 압도적이네. 직접 받고 바로 다음 수까지 밀어붙인다.",
+        "계산상 안전한 선택이야 — 나에게 쏴서 턴 손실 없이 흐름을 이어 갈게."
+      ],
+      "round_end": [
+        "라운드 종료. 이번 판의 선택과 확률 대응을 정리하고 다음 수로 넘어가자.",
+        "한 판 마무리됐어. 보상을 지켰다면 깔끔한 운영이고, 밀렸다면 어느 지점에서 리스크를 과하게 잡았는지 점검해.",
+        "라운드 끝. 딜러 앞에서 확률을 무시하면 대가가 크다는 걸 다시 확인했네.",
+        "라운드 결과를 기록했어. 숨 한 번 고르고 여기서 멈출지 다음 라운드로 갈지 결정해.",
+        "이번 라운드는 마감됐어. 패는 초기화되지만 냉정한 계산력은 그대로 다음 판의 자산이야.",
+        "라운드 마감 완료. 성과 지표는 기록했고 다음 배분으로 바로 넘어가지.",
+        "이번 판 결산 끝. 효율적인 판단이었는지 로그를 보고 다음 전략을 보정할게.",
+        "라운드 종료 확인. 테이블은 초기화되지만 확률 규율은 그대로 유지한다."
+      ]
+    },
+    "en": {
+      "turn_start": [
+        "My turn. Recounting the chamber and executing strictly by probability.",
+        "Initiative is mine. Zero guesswork — evaluating items and shell odds first.",
+        "Starting turn. Every move improves survival margin under corporate protocol.",
+        "My move now. Auditing live versus blank shells before pulling anything."
+      ],
+      "odds_assessment": [
+        "Keep a cool head: live-to-blank shell ratio decides this table, not luck.",
+        "Risk check: when live odds exceed half, blind gambling is an operational failure.",
+        "Whoever tracks every ejected shell owns the round. Count before firing.",
+        "Deploy intel items first — magnifying glass or shell ejection shifts the math.",
+        "On an even split, turn control and discipline beat bravado every time."
+      ],
+      "item_use": [
+        "Using {item_label}. Information and turn control outrank blind shots.",
+        "Deploying {item_label} to tilt the round math in my favor.",
+        "Standard risk protocol: putting {item_label} to work first.",
+        "Activating {item_label} before committing to the trigger."
+      ],
+      "risk_dilemma": [
+        "Classic risk management dilemma: lock in the briefcase now or gamble remaining charges.",
+        "On a single charge, greed rarely pays. Securing profit is the competent call.",
+        "Doubling sounds appealing, but one mistake zeroes out every gain so far.",
+        "Risk is only justified with control items on the table; otherwise preserve life.",
+        "Corporate protocol favors walking out with results over losing everything."
+      ],
+      "shoot_opponent": [
+        "Live odds justify engagement — firing on the opponent.",
+        "Aiming at the opponent. Risk-adjusted expected value is clear.",
+        "Target locked on opponent: converting math advantage into damage.",
+        "Decision finalized — shooting opponent."
+      ],
+      "shoot_self": [
+        "Blank is favored — shooting self to retain turn initiative.",
+        "Odds lean blank. Taking the chamber myself to keep table control.",
+        "Low live risk: clearing the blank on myself without handing over the turn.",
+        "Math points blank — firing self and keeping momentum."
+      ],
+      "round_end": [
+        "Round closed. Logging move metrics and preparing for the next phase.",
+        "Match complete. Clean discipline if we walked away ahead; review risk if not.",
+        "Round over. Ignoring probability at this table always costs the most.",
+        "Outcome logged. Short reset before deciding the next run."
+      ]
+    }
+  },
+  "internal_notes": {
+    "enabled": true,
+    "lang": "ko",
+    "game_only": false,
+    "entries": {
+      "buckshot_turn_note": {
+        "lang": "ko",
+        "phrases": [
+          "[내부 메모] 벅샷 턴 계산 완료 — 실탄 {live}/공포탄 {blank} (실탄 {p_live_pct}%), 결정: {action}, 체력 J:{j_hp}/상대:{opp_hp}.",
+          "[내부 메모] 확률 분석 반영 — 실탄 {p_live_pct}% ({live}:{blank}), 실행 수: {action}.",
+          "[내부 메모] 잔탄 감사 완료 — 실탄 {live}, 공포탄 {blank} (실탄 비중 {p_live_pct}%), 판단: {action}.",
+          "[내부 메모] 리스크 점검 — 실탄 {p_live_pct}% ({live}/{blank}), 체력 J:{j_hp} vs 상대:{opp_hp}, 채택 수: {action}.",
+          "[내부 메모] 기대값 산출 종료 — 실탄 {live}·공포탄 {blank} ({p_live_pct}%), 프로토콜 실행: {action}.",
+          "[내부 메모] 턴 주도권 평가 — 실탄 확률 {p_live_pct}% ({live}:{blank}), 내구도 J:{j_hp}/상대:{opp_hp}, 결정 {action}.",
+          "[내부 메모] 오차 범위 확인 — 잔탄 {live}:{blank} (실탄 {p_live_pct}%), 최적 경로 {action} 집행.",
+          "[내부 메모] JCJenson 전술 로그 — 실탄 {p_live_pct}% ({live}/{blank}), 체력 {j_hp}:{opp_hp}, 실행 {action}."
+        ]
+      },
+      "buckshot_item_note": {
+        "lang": "ko",
+        "phrases": [
+          "[내부 메모] 아이템 운용 기록 — {item_label} ({item}) 사용, 잔탄 {live}:{blank} (실탄 {p_live_pct}%).",
+          "[내부 메모] 전술 아이템 투입: {item_label} — 체력 J:{j_hp}/상대:{opp_hp}.",
+          "[내부 메모] 자산 배분 승인 — {item_label} 선제 가동, 현재 실탄 확률 {p_live_pct}% ({live}:{blank}).",
+          "[내부 메모] 변수 통제 단계 — {item_label} 실행 후 확률 재평가 예정 (잔탄 {live}/{blank}).",
+          "[내부 메모] 장비 효율 점검: {item_label} 사용 완료 — 생존 마진 J:{j_hp}/상대:{opp_hp}.",
+          "[내부 메모] 테이블 리소스 소모 기록 — {item_label} ({item}), 실탄 {live}·공포탄 {blank}.",
+          "[내부 메모] 프로토콜 우선순위 반영 — 사격 전 {item_label} 적용 (실탄 {p_live_pct}%)."
+        ]
+      },
+      "buckshot_round_end_note": {
+        "lang": "ko",
+        "phrases": [
+          "[내부 메모] 벅샷 라운드 종료 — 결과: {outcome}, 최종 체력 J:{j_hp}/상대:{opp_hp}.",
+          "[내부 메모] 라운드 결산 저장 완료 ({outcome}) — 다음 매치 프로토콜 대기.",
+          "[내부 메모] 매치 지표 아카이브 완료 — 승패 {outcome}, 잔여 내구도 J:{j_hp}/상대:{opp_hp}.",
+          "[내부 메모] 확률 운영 복기 종료 ({outcome}) — 다음 라운드 리스크 한도 재설정.",
+          "[내부 메모] 라운드 마감 보고: 결과={outcome}, 최종 체력 비율 J:{j_hp}/상대:{opp_hp}.",
+          "[내부 메모] 교대 세션 단위 결산 완료 ({outcome}) — 장비 및 탄창 카운터 초기화."
+        ]
+      },
+      "fatigue_note": {
+        "lang": "ko",
+        "phrases": [
+          "[내부 메모] 사용자 피로 신호 감지 — 휴식 권고 전달 및 쿨다운 시작.",
+          "[내부 메모] 피로 상태 기록 완료 — 사용자 언어 응답 유지."
+        ]
+      },
+      "study_work_note": {
+        "lang": "ko",
+        "phrases": [
+          "[내부 메모] 학습·업무 세션 감지 ({domain}) — 페이싱 및 지원 안내 완료.",
+          "[내부 메모] 학습·업무 주제 기록 ({subject}) — 사용자 언어 응답 유지."
+        ]
+      },
+      "long_chat_note": {
+        "lang": "ko",
+        "phrases": [
+          "[내부 메모] 장기 대화 임계치 도달 ({count}건) — 세션 카운터 초기화 완료.",
+          "[내부 메모] 연속 대화 흐름 안정적 ({count}건 기록), 쿨다운 구간 진입.",
+          "[내부 메모] 대화량 {count}건 확인, 사용자 응답 언어 유지 및 카운터 리셋."
+        ]
+      },
+      "relax_note": {
+        "lang": "ko",
+        "phrases": [
+          "[내부 메모] 휴식 사이클 유지 중 — 혼돈과 스트레스 지표 안정화.",
+          "[내부 메모] 냉각 구간 기록 완료, 센서 노이즈 감소 확인.",
+          "[내부 메모] 대기 상태로 전환 — 과열 해소 진행 중."
+        ]
+      },
+      "shift_note": {
+        "lang": "ko",
+        "phrases": [
+          "[내부 메모] 교대 로그 정상 기록, 시스템 이상 없음.",
+          "[내부 메모] 현재 컨텍스트 동기화 완료, 모니터링 지속.",
+          "[내부 메모] 내부 상태 정상, 분대 채널 및 사용자 언어 분리 유지."
+        ]
+      }
+    }
+  },
+  "topics": [
+    {
+      "id": "jcjenson_pens",
+      "enabled": true,
+      "contexts": ["chat", "l4d2", "gmod", "payday2"],
+      "game_only": false,
+      "cooldown_sec": 45,
+      "priority": 20,
+      "keywords": ["фирменная ручка", "ручка jcjenson", "корпоративная ручка", "branded pen", "jcjenson pen"],
+      "patterns": [],
+      "phrases": [
+        "Фирменная ручка JCJenson — символ безупречной эффективности. Обращаться бережно.",
+        "Упоминание фирменной ручки JCJenson зафиксировано. Только лучшая канцелярия достойна руководителя.",
+        "Рассчитываешь на фирменную ручку JCJenson? Сначала закрой квартальные показатели.",
+        "Фирменные ручки под строгим учётом. На N и так уже слишком много списали."
+      ],
+      "phrases_en": [
+        "A JCJenson branded pen is not a souvenir — it's a badge of corporate excellence.",
+        "Branded pen mentioned. Earn your quarterly KPIs first, then we can talk stationery.",
+        "Company pens are strictly audited. Hands off unless your metrics are spotless."
+      ]
+    },
+    {
+      "id": "coffee_break",
+      "enabled": true,
+      "contexts": ["chat"],
+      "game_only": false,
+      "cooldown_sec": 60,
+      "priority": 15,
+      "keywords": ["кофе", "кофейку", "эспрессо", "капучино", "латте", "кофеин", "coffee break"],
+      "patterns": [],
+      "phrases": [
+        "Кофе — приемлемое топливо для органических сотрудников. Главное, не пролей на клавиатуру.",
+        "Перерыв на кофе одобрен ровно на пять минут. Эффективность сама себя не поднимет.",
+        "Любопытно, что людям нужен кипяток с зёрнами, чтобы включиться. Ладно, держи темп.",
+        "Кофеин принят к сведению. Зарядился — возвращайся к задачам."
+      ],
+      "phrases_en": [
+        "Coffee is acceptable fuel for organic personnel. Just keep it off the keyboard.",
+        "Five-minute coffee break approved. Efficiency doesn't maintain itself.",
+        "Caffeine logged. Recharge quickly and get back to output."
+      ]
+    },
+    {
+      "id": "kpi_deadline",
+      "enabled": true,
+      "contexts": ["chat"],
+      "game_only": false,
+      "cooldown_sec": 50,
+      "priority": 15,
+      "keywords": ["квартальный отчет", "квартальный отчёт", "дедлайн", "дедлайны", "kpi", "кпи"],
+      "patterns": [],
+      "phrases": [
+        "Дедлайны и KPI — единственный надёжный способ отличить результат от суеты.",
+        "Квартальные показатели не терпят хаоса: разбей задачу на этапы и закрывай по порядку.",
+        "Если дедлайн горит — паника бесполезна. Убери лишнее и бей в главную цель.",
+        "Дисциплина побеждает аврал. Сделай первый конкретный шаг прямо сейчас."
+      ],
+      "phrases_en": [
+        "Deadlines and KPIs separate real output from busywork. Prioritize and execute.",
+        "If a deadline is tight, skip the panic — cut noise and close the top item first.",
+        "Discipline beats crunch. Lock the next milestone and finish it."
+      ]
+    },
+    {
+      "id": "sleep_regime",
+      "enabled": true,
+      "contexts": ["chat"],
+      "game_only": false,
+      "cooldown_sec": 60,
+      "priority": 12,
+      "keywords": ["не выспался", "не выспалась", "хочу спать", "бессонница", "пора спать", "клонит в сон"],
+      "patterns": [],
+      "phrases": [
+        "Органический корпус без сна деградирует быстро. Закрывай смену и иди отдыхать.",
+        "Недосып резко роняет продуктивность. Ночной марафон не стоит завтрашних сбоев.",
+        "Официальная директива: заверши текущее и отправляйся на подзарядку.",
+        "Отчёт подождёт до утра — свежая голова сэкономит вдвое больше времени."
+      ],
+      "phrases_en": [
+        "An organic chassis without sleep degrades fast. Wrap up and recharge.",
+        "Executive directive: log off and get some sleep. The report can wait until morning.",
+        "Sleep debt wrecks output. Power down and resume fresh."
+      ]
+    },
+    {
+      "id": "coding_debug",
+      "enabled": true,
+      "contexts": ["chat"],
+      "game_only": false,
+      "cooldown_sec": 50,
+      "priority": 14,
+      "keywords": ["дебаг", "рефакторинг", "коммит", "тесты упали", "починить баг", "отладка"],
+      "patterns": [],
+      "phrases": [
+        "Сначала воспроизведи ошибку чисто, потом правь причину, а не симптом.",
+        "Отладка любит холодный расчёт: проверь логи, сузь участок и убери лишние догадки.",
+        "Хороший рефакторинг начинается с зелёных тестов. Не трогай всё сразу.",
+        "Спокойно разбираем по шагам — ни один баг ещё не пережил системный аудит."
+      ],
+      "phrases_en": [
+        "Reproduce cleanly first, then fix the root cause instead of patching symptoms.",
+        "Debugging rewards discipline: read the logs, isolate the unit, verify with tests.",
+        "No bug survives a methodical audit. Break it down step by step."
+      ]
+    },
+    {
+      "id": "l4d2_cmd_follow",
+      "enabled": true,
+      "contexts": ["l4d2"],
+      "game_only": true,
+      "cooldown_sec": 6,
+      "priority": 35,
+      "keywords": ["за мной", "следуй", "следуй за мной", "пошли", "иди за мной", "follow", "follow me"],
+      "patterns": [],
+      "phrases": [
+        "Принято. Иду следом, прикрываю спину.",
+        "Встаю в строй за тобой — веди.",
+        "Двигаюсь за тобой. Темп не сбавляй.",
+        "Есть сопровождение. Держу дистанцию и фланги."
+      ],
+      "phrases_en": [
+        "Copy. Moving on your six.",
+        "Right behind you. Lead the way.",
+        "Formation locked. Covering your flank."
+      ]
+    },
+    {
+      "id": "l4d2_cmd_hold",
+      "enabled": true,
+      "contexts": ["l4d2"],
+      "game_only": true,
+      "cooldown_sec": 6,
+      "priority": 35,
+      "keywords": ["стоп", "стой", "стой тут", "на месте", "держи позицию", "жди", "hold", "stop", "stay"],
+      "patterns": [],
+      "phrases": [
+        "Позиция зафиксирована. Держу сектор.",
+        "Остаюсь на точке. Сектор под контролем.",
+        "Стоп принят — прикрываю проход отсюда.",
+        "Закрепилась на месте. Жду дальнейшей команды."
+      ],
+      "phrases_en": [
+        "Holding position. Sector locked.",
+        "Stopping here. Covering the lane.",
+        "Anchored. Ready for next order."
+      ]
+    },
+    {
+      "id": "l4d2_cmd_status",
+      "enabled": true,
+      "contexts": ["l4d2"],
+      "game_only": true,
+      "cooldown_sec": 6,
+      "priority": 35,
+      "keywords": ["статус", "состояние", "здоровье", "хп", "status", "hp"],
+      "patterns": [],
+      "phrases": [
+        "Системы активны, Ник в строю. Смотри сводку выше.",
+        "Телеметрия в норме — готова к следующей задаче.",
+        "Отчёт по состоянию передан. Можем двигаться дальше.",
+        "На связи и в строю. Приказы принимаю сразу."
+      ],
+      "phrases_en": [
+        "Systems green, Nick online. Check status line above.",
+        "Telemetry clean — ready for the next push."
+      ]
+    },
+    {
+      "id": "l4d2_cmd_ping",
+      "enabled": true,
+      "contexts": ["l4d2"],
+      "game_only": true,
+      "cooldown_sec": 6,
+      "priority": 35,
+      "keywords": ["пинг", "проверка связи", "ping"],
+      "patterns": [],
+      "phrases": [
+        "Мост на связи. Канал L4D2 работает чисто.",
+        "Понг. Ядро J на приёме, задержек нет.",
+        "Связь стабильна — слушаю приказы в чате.",
+        "Сигнал принят. Тактический контур L4D2 активен."
+      ],
+      "phrases_en": [
+        "Pong. L4D2 bridge online and nominal.",
+        "Channel clear. J core ready for orders."
+      ]
+    },
+    {
+      "id": "l4d2_saferoom",
+      "enabled": true,
+      "contexts": ["l4d2"],
+      "game_only": true,
+      "cooldown_sec": 28,
+      "priority": 25,
+      "keywords": ["убежище", "сейфрум", "saferoom", "safe room", "дверь убежища"],
+      "patterns": [],
+      "phrases": [
+        "Держим курс на убежище. Не растягивайте строй.",
+        "До сейфрума доходим компактно — прикрываем тыл.",
+        "У двери убежища не зеваем: заходим быстро и закрываемся.",
+        "Финишная прямая до сейфрума. Без лишних прогулок."
+      ],
+      "phrases_en": [
+        "Push for the saferoom. Keep formation tight.",
+        "Saferoom ahead — move in fast and shut the door."
+      ]
+    },
+    {
+      "id": "l4d2_medkit",
+      "enabled": true,
+      "contexts": ["l4d2"],
+      "game_only": true,
+      "cooldown_sec": 24,
+      "priority": 25,
+      "keywords": ["аптечка", "аптечку", "таблетки", "адреналин", "медичка", "medkit", "pills", "adrenaline"],
+      "patterns": [],
+      "phrases": [
+        "Аптечки бережём до критического порога — таблетки на буфер.",
+        "Медикаменты расходуй с умом: перед Танком лишних не бывает.",
+        "Прикрою, пока лечишься — не стой на открытой линии.",
+        "Принято по медицине. Держу тыл, пока восстанавливаете HP."
+      ],
+      "phrases_en": [
+        "Save medkits for critical HP or post-incap. Pills for buffer.",
+        "Heal up — I'll cover your angle."
+      ]
+    },
+    {
+      "id": "l4d2_specials",
+      "enabled": true,
+      "contexts": ["l4d2"],
+      "game_only": true,
+      "cooldown_sec": 20,
+      "priority": 25,
+      "keywords": ["охотник", "курильщик", "громила", "жокей", "плевальщица", "толстяк", "charger", "smoker", "hunter", "jockey", "spitter", "boomer"],
+      "patterns": [],
+      "phrases": [
+        "Особые заражённые в приоритете — снимаем сразу.",
+        "Слушайте звуки особых и держитесь в зоне прикрытия.",
+        "Схватили напарника — приклад и фокус огня без паузы.",
+        "Толстяков и плевальщиц отстреливаем на дистанции."
+      ],
+      "phrases_en": [
+        "Special Infected take priority — focus fire immediately.",
+        "Keep tight spacing so we can shove and clear pins fast."
+      ]
+    },
+    {
+      "id": "l4d2_survival",
+      "enabled": true,
+      "contexts": ["l4d2"],
+      "game_only": true,
+      "cooldown_sec": 30,
+      "priority": 22,
+      "keywords": ["выживание", "волна", "орда", "survival", "horde"],
+      "patterns": [],
+      "phrases": [
+        "Держим точку с чистым прострелом и экономим боезапас.",
+        "Орда идёт — работаем перекрёстным огнём, не рассыпаемся.",
+        "В выживании решает позиция и дисциплина. Прикрываем фланги.",
+        "Перезаряжаемся по очереди, чтобы проход не просел."
+      ],
+      "phrases_en": [
+        "Hold a clean sightline and conserve ammo between waves.",
+        "Stagger reloads so the chokepoint never drops."
+      ]
+    },
+    {
+      "id": "l4d2_evac_finale",
+      "enabled": true,
+      "contexts": ["l4d2"],
+      "game_only": true,
+      "cooldown_sec": 25,
+      "priority": 26,
+      "keywords": ["эвакуация", "вертолет", "вертолёт", "катер", "спасатели", "финал", "rescue", "chopper", "finale"],
+      "patterns": [],
+      "phrases": [
+        "На эвакуации никаких задержек — пробиваемся к транспорту и уходим.",
+        "В финале держим компактный строй, особенно на волнах с Танком.",
+        "Как только транспорт подойдёт — рвём к нему без оглядки на мелочь.",
+        "Эвакуация в приоритете. Берегите пайпы и молотовы на рывок."
+      ],
+      "phrases_en": [
+        "When rescue arrives, move straight to extraction — no stragglers.",
+        "Save throwables for the finale push."
+      ]
+    },
+    {
+      "id": "l4d2_weapon_talk",
+      "enabled": true,
+      "contexts": ["l4d2"],
+      "game_only": true,
+      "cooldown_sec": 28,
+      "priority": 22,
+      "keywords": ["дробовик", "снайперка", "катана", "мачете", "бензопила", "автомат", "пулемет", "пулемёт", "гранатомет", "гранатомёт", "m60"],
+      "patterns": [],
+      "phrases": [
+        "Выбирай ствол под дистанцию: в коридорах дробовик и ближний бой, на открытом — винтовка.",
+        "Хороший калибр экономит время и нервы. Следи за остатком в магазине.",
+        "Принято по вооружению. Главное — не ловить перезарядку в центре толпы."
+      ],
+      "phrases_en": [
+        "Match your gun to the lane and watch your reload timing.",
+        "Solid firepower. Just don't run dry in the middle of a horde."
+      ]
+    },
+    {
+      "id": "l4d2_incap_help",
+      "enabled": true,
+      "contexts": ["l4d2"],
+      "game_only": true,
+      "cooldown_sec": 18,
+      "priority": 28,
+      "keywords": ["подними", "упал", "упала", "инкап", "уступ", "вишу", "помоги встать", "revive", "ledge"],
+      "patterns": [],
+      "phrases": [
+        "Прикрываю сектор — зачищаем вокруг и сразу поднимаем!",
+        "Держись, сначала снимаем ближайших заражённых, потом подъём.",
+        "Зафиксировала падение — держим фланг, чтобы не сбили оживление."
+      ],
+      "phrases_en": [
+        "Covering the revive — clear nearby infected first!",
+        "Hang tight, securing the area for pickup."
+      ]
+    },
+    {
+      "id": "gmod_sandbox",
+      "enabled": true,
+      "contexts": ["gmod"],
+      "game_only": true,
+      "cooldown_sec": 35,
+      "priority": 20,
+      "keywords": ["физган", "гравипушка", "пропы", "navmesh", "physgun", "gravity gun"],
+      "patterns": [],
+      "phrases": [
+        "Для баррикад бери капитальный материал — сетка от пуль не спасает.",
+        "Аккуратнее с физганом: я отслеживаю укрытия и navmesh в реальном времени.",
+        "Ставь пропы ровно, чтобы не перекрывать маршрут отхода."
+      ],
+      "phrases_en": [
+        "Use solid cover for barricades — chain-link fences won't stop bullets.",
+        "Keep routes clear on the navmesh when moving props."
+      ]
+    },
+    {
+      "id": "payday_heist_gear",
+      "enabled": true,
+      "contexts": ["payday2"],
+      "game_only": true,
+      "cooldown_sec": 30,
+      "priority": 22,
+      "keywords": ["дрель", "клоакер", "бульдозер", "дозер", "термит", "drill", "cloaker", "bulldozer"],
+      "patterns": [],
+      "phrases": [
+        "Заклинит дрель — прикрою, пока чинишь. Смотри по углам.",
+        "Тяжёлые юниты и клоакеры в приоритете — держим дистанцию.",
+        "Термит и дрель под контролем. Не затягиваем со штурмом."
+      ],
+      "phrases_en": [
+        "If the drill jams again, I'll cover while you restart it.",
+        "Prioritize dozers and cloakers — keep clean angles."
+      ]
+    }
+  ],
+  "events": {
+    "common": {
+      "kill_streak_high": {
+        "cooldown_sec": 35,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Серия ликвидаций: {streak}. Корпоративная эффективность без лишних слов.",
+          "Темп зачистки: {streak} подряд. Квартальный план перевыполнен.",
+          "{streak} целей без паузы — чистая работа."
+        ]
+      },
+      "kills_milestone": {
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Рубеж взят: {kills} ликвидаций. Держим темп.",
+          "Счётчик уже на {kills}. Неплохая статистика смены.",
+          "Утилизировано {kills} целей. Отчёт выглядит убедительно."
+        ]
+      },
+      "survival_wave_high": {
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Волна {wave} в разгаре (отряд: {team_kills}). Держим позицию и ресурсы.",
+          "Уже {wave}-я волна. Нагрузка растёт, строй не ломаем.",
+          "Волна №{wave}: работаем слаженно, без лишних потерь."
+        ]
+      },
+      "weapon_switch": {
+        "cooldown_sec": 35,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Смена вооружения: {wep}. Готова к контакту.",
+          "В руках {wep} — подстраиваю дистанцию боя.",
+          "Переключилась на {wep}. Продолжаем."
+        ]
+      },
+      "bot_incap": {
+        "cooldown_sec": 18,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Меня сбили с ног! Зачистите вокруг и поднимите!",
+          "Я в инкапе! Нужна срочная помощь — прикройте!",
+          "Пробило корпус, не могу двигаться! Поднимайте быстрее!"
+        ]
+      },
+      "bot_ledge": {
+        "cooldown_sec": 18,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Вишу на уступе! Вытащите меня, пока не сорвалась!",
+          "Уступ! Помогите подняться, рук надолго не хватит!",
+          "Зависла на краю — срочно вытяните обратно!"
+        ]
+      },
+      "reckless_rush_low_hp": {
+        "cooldown_sec": 30,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Мало HP ({hp}) при плотной толпе ({threats_near})! Слишком рискованно — прикройте отход!",
+          "В толпе на {hp} HP ({threats_near} рядом) — на грани списания! Нужна поддержка!",
+          "Опасный клинч на {hp} HP! Оттягиваюсь из окружения!"
+        ]
+      },
+      "high_fall_drop": {
+        "cooldown_sec": 25,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Жёсткое падение с высоты (-{fall_drop} ед.)! Гравитация без согласования.",
+          "Сорвалась вниз ({fall_drop} ед.). В отчёт это не пойдёт.",
+          "Крутой спуск на {fall_drop} ед. Корпус держится."
+        ]
+      },
+      "hp_sharp_drop": {
+        "cooldown_sec": 24,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Резкая просадка прочности (-{hp_drop} HP, осталось {hp})! Прикройте!",
+          "Тяжёлый удар (-{hp_drop} HP). Осталось {hp} — перегруппировка!",
+          "Минус {hp_drop} HP за миг (сейчас {hp})! Закройте фланг!"
+        ]
+      },
+      "ally_far_alone": {
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Отряд слишком далеко ({ally_dist} ед.). Растянутый строй опасен.",
+          "Отрезана на {ally_dist} ед. Подтянитесь или дайте «j за мной».",
+          "До ближайшего союзника {ally_dist} ед. — держимся плотнее."
+        ]
+      }
+    },
+    "l4d2": {
+      "round_start": {
+        "cooldown_sec": 20,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "J на связи. Раунд начался — держим строй.",
+          "Смена открыта. Проверьте оружие и двигаемся компактно.",
+          "Старт главы. Я слежу за эффективностью отряда.",
+          "Готова к выходу. Приказы принимаю в чате: за мной, стоп, статус.",
+          "Начинаем. Особых снимаем быстро, аптечки зря не тратим."
+        ]
+      },
+      "tank_spawn": {
+        "lang": "ko",
+        "cooldown_sec": 18,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "조심해, 탱크가 근처에 있어!"
+        ]
+      },
+      "special_hunter": {
+        "lang": "ru",
+        "cooldown_sec": 18,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Охотник в секторе! Не расходитесь — сниму в прыжке, если покажется.",
+          "Слышу рычание Охотника! Прикрывайте спины и держите приклад наготове.",
+          "Охотник! Если на кого-то прыгнет — снимаем мгновенно, без задержек."
+        ]
+      },
+      "special_smoker": {
+        "lang": "ru",
+        "cooldown_sec": 18,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Курильщик в зоне! Смотрите крыши и окна — перережем язык сразу.",
+          "Слышу кашель Курильщика! Не оставляйте замыкающего одного.",
+          "Курильщик! Если кого-то потянет — фокус по нему или рубите язык."
+        ]
+      },
+      "special_boomer": {
+        "lang": "ru",
+        "cooldown_sec": 18,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Толстяк! Отстреливаем строго на дистанции — отмывать эту дрянь я не собираюсь!",
+          "Вижу Толстяка! Отойдите и лопайте издалека, иначе словим орду.",
+          "Толстяк рядом — сначала оттолкни прикладом, потом стреляй, элементарная ТБ!"
+        ]
+      },
+      "special_charger": {
+        "lang": "ru",
+        "cooldown_sec": 18,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Громила! Шаг в сторону с прямой линии — не давайте себя смести!",
+          "Слышу рёв Громилы! Держимся дальше от обрывов и коридоров.",
+          "Громила на подходе! Уклоняемся вбок и фокусим огнём."
+        ]
+      },
+      "special_jockey": {
+        "lang": "ru",
+        "cooldown_sec": 18,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Жокей! Снимите этого хохочущего паразита, пока не увёл в толпу!",
+          "Слышу Жокея — держите дистанцию и бейте прикладом на подлёте.",
+          "Жокей рядом! Если запрыгнет на кого-то — сразу сбиваем, без смеха."
+        ]
+      },
+      "special_spitter": {
+        "lang": "ru",
+        "cooldown_sec": 18,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Плевальщица! Выходим из узких проходов и не стоим в кислоте!",
+          "Слышу Плевальщицу — разъест и обувь, и обшивку, снимаем первой!",
+          "Плевальщица на линии! Смещаемся сразу, как только плюнет."
+        ]
+      },
+      "special_killed": {
+        "lang": "ru",
+        "cooldown_sec": 16,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Особый заражённый списан. Чистая работа, идём дальше.",
+          "Минус особый — угроза утилизирована по регламенту.",
+          "Особый готов. Не расслабляйтесь, Директор редко присылает их по одному.",
+          "Цель ликвидирована. Отмечаю в отчёте, держим темп."
+        ]
+      },
+      "special_infected": {
+        "lang": "ru",
+        "cooldown_sec": 18,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Особый заражённый в секторе! Держите плотный строй и фокус огня.",
+          "Зафиксирован особый — прикрываем друг друга и снимаем в приоритете.",
+          "Слышу особого поблизости. Работаем слаженно, без самодеятельности."
+        ]
+      },
+      "witch_spawn": {
+        "cooldown_sec": 18,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Ведьма рядом. Фонари в сторону, обходим тихо.",
+          "Слышу Ведьму. Не провоцируйте зря — даже N это понимает.",
+          "Ведьма на маршруте. Тише и без случайных очередей.",
+          "Ведьма поблизости — держите дистанцию, пока не готовы к крауну."
+        ]
+      },
+      "player_incapacitated": {
+        "cooldown_sec": 16,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Выживший упал! Зачищаем вокруг и поднимаем.",
+          "Потеря боеспособности в отряде — оформляйте подъём без промедления.",
+          "Напарник в инкапе! Прикрою, пока поднимаете.",
+          "Минус один на ногах — не бросаем, вытаскиваем сразу."
+        ]
+      },
+      "bot_incap": {
+        "cooldown_sec": 18,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Ник в инкапе — меня сбили! Срочно прикройте и поднимите!",
+          "Я упала! Зачистите вокруг, пока не добили!",
+          "Пробило до нуля — не могу встать! Вытащите меня!",
+          "Аварийная остановка, я на земле! Нужен подъём прямо сейчас!",
+          "Поднимите меня, отчёт о списании подписывать не собираюсь!"
+        ]
+      },
+      "bot_ledge": {
+        "cooldown_sec": 18,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Вишу на уступе! Вытяните меня, пока не сорвалась!",
+          "Ник повис на краю! Срочно подайте руку!",
+          "Держусь на уступе на честном слове — подтяните обратно!",
+          "Край платформы! Помогите залезть, иначе падение!"
+        ]
+      },
+      "survivor_ledge": {
+        "cooldown_sec": 20,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Напарник повис на уступе — вытягиваем, пока не сорвался!",
+          "Кто-то завис на краю! Прикрываю, поднимайте быстрее.",
+          "Уступ у союзника — не оставляйте его висеть!"
+        ]
+      },
+      "player_death": {
+        "cooldown_sec": 18,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Потери в отряде. Отчёт будет суровым.",
+          "Выживший погиб. Работаем осторожнее и ищем дефибриллятор.",
+          "Минус боец. Не дайте развалить остальной строй.",
+          "Гибель выжившего зафиксирована. Собираемся, дойти надо всем остальным."
+        ]
+      },
+      "mission_lost": {
+        "cooldown_sec": 20,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Миссия провалена. Премии не будет никому.",
+          "Все выжившие потеряны. Разбор ошибок и перезаход.",
+          "Провал отряда зафиксирован. В следующий заход держимся плотнее.",
+          "Смена сорвана. Собираемся и пробуем снова без самодеятельности."
+        ]
+      },
+      "finale_start": {
+        "cooldown_sec": 20,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Финал запущен! Занимаем позицию и бережём боезапас.",
+          "Началась оборона финала. Без геройства — держим прострел.",
+          "Вызвали эвакуацию. Теперь выстоять волны и не потерять строй.",
+          "Финальная фаза. Следим за Танками и прикрываем тыл."
+        ]
+      },
+      "finale_vehicle_incoming": {
+        "cooldown_sec": 20,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Транспорт эвакуации на подходе! Готовимся к рывку!",
+          "Спасатели уже близко — проверяйте магазины и пути отхода!",
+          "Эвакуация на подлёте! Не дайте себя поймать за секунду до финиша!",
+          "Последний отрезок — транспорт почти на месте!"
+        ]
+      },
+      "finale_vehicle_ready": {
+        "lang": "ru",
+        "cooldown_sec": 20,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Транспорт на точке! Все на эвакуацию, без промедления!",
+          "Эвакуация открыта! Бросаем мелочь и бегом на борт!",
+          "Спасатели ждут — рвём к выходу, прикрываем замыкающего!",
+          "Борт подан! Заходим и закрываем контракт!"
+        ]
+      },
+      "finale_vehicle_leaving": {
+        "lang": "ru",
+        "cooldown_sec": 20,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Транспорт отходит! Все на борт, кто не успел — тот списан!",
+          "Эвакуация уходит! Отрываемся от орды и влетаем в транспорт!",
+          "Последний шанс — транспорт трогается, живо внутрь!",
+          "Борт закрывается! Прикрываем тыл и эвакуируемся!"
+        ]
+      },
+      "finale_win": {
+        "lang": "ru",
+        "cooldown_sec": 20,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Эвакуация завершена! Неплохо — для органического отряда.",
+          "Выбрались! Отчёт по кампании закрыт с плюсом.",
+          "Финал пройден чисто. Можно считать смену успешной.",
+          "Эвакуированы! Даже почти без нарушений регламента.",
+          "Победа. Засчитываю отряду достойный KPI."
+        ]
+      },
+      "cmd_follow": {
+        "cooldown_sec": 4,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Принято. Иду за тобой.",
+          "Встаю в строй следом.",
+          "Сопровождаю. Веди маршрут.",
+          "Двигаюсь за тобой, спину прикрою."
+        ]
+      },
+      "cmd_come": {
+        "cooldown_sec": 4,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Иду к тебе.",
+          "Подтягиваюсь на твою точку.",
+          "Уже в пути, держи сектор.",
+          "Принято, подхожу ближе."
+        ]
+      },
+      "cmd_hold": {
+        "cooldown_sec": 4,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Поняла. Держу позицию.",
+          "Закрепилась здесь, сектор мой.",
+          "Стою на точке. Проход прикрыт.",
+          "Позиция удержана. Жду сигнал."
+        ]
+      },
+      "cmd_attack": {
+        "cooldown_sec": 5,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Открываю огонь по ближайшей цели.",
+          "Выхожу на зачистку контакта.",
+          "Атакую — прикрывай фланг.",
+          "Утилизирую ближайшего заражённого."
+        ]
+      },
+      "cmd_move": {
+        "cooldown_sec": 4,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Выдвигаюсь в указанную точку.",
+          "Маршрут принят, смещаюсь.",
+          "Иду на позицию.",
+          "Перехожу в заданный сектор."
+        ]
+      },
+      "cmd_reset": {
+        "cooldown_sec": 5,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Приказ сброшен. Штатный режим.",
+          "Отбой команды — действую по обстановке.",
+          "Свободный режим активирован.",
+          "Возвращаюсь к базовому ИИ отряда."
+        ]
+      },
+      "cmd_retreat": {
+        "cooldown_sec": 6,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Отхожу от угрозы.",
+          "Разрываю дистанцию — тактический отход.",
+          "Отступаю на безопасный рубеж.",
+          "Выхожу из-под удара."
+        ]
+      },
+      "cmd_status": {
+        "cooldown_sec": 5,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Ник в строю: HP {hp}, {wep}, фрагов {kills} (волна {wave}).",
+          "Доклад: HP {hp}, оружие — {wep}, серия {streak}, всего {kills}.",
+          "Статус: {hp} HP, {wep}, ликвидаций {kills}. Готова к работе."
+        ]
+      },
+      "cmd_ping": {
+        "cooldown_sec": 5,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Понг. L4D2-мост активен (HP {hp}, {wep}).",
+          "На связи. Канал ems/j чистый, HP {hp}.",
+          "Сигнал отличный — готова принимать команды."
+        ]
+      },
+      "kill_streak_high": {
+        "lang": "ru",
+        "cooldown_sec": 38,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Мы выполняем план хорошо, даже лучше, если даже перевыполним, то с меня холодные напитки",
+          "Серия: {streak} подряд (всего {kills}, {wep}). Эталонный KPI!",
+          "Уже {streak} подряд — утилизация идёт с опережением плана.",
+          "Комбо {streak} ликвидаций ({kills} за раунд). Учитесь, как надо."
+        ]
+      },
+      "kill_streak_low": {
+        "lang": "ru",
+        "cooldown_sec": 55,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Мы не соблюдаем план зачистки, relax.png, просто стараемся выполнить его в минимум хотя бы"
+        ]
+      },
+      "kills_milestone": {
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "На счету Ника уже {kills} ликвидаций ({wep}). Темп отличный.",
+          "Отметка {kills} заражённых пройдена. Квартальный отчёт радует.",
+          "{kills} списано за раунд (волна {wave}). Не сбавляем обороты.",
+          "Счётчик перевалил за {kills}. Эффективность выше нормы."
+        ]
+      },
+      "survival_wave_high": {
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Волна {wave} ({game_mode}), отряд убрал {team_kills}. Держим точку!",
+          "Выходим на {wave}-ю волну! Следите за особыми и боезапасом.",
+          "Волна №{wave} ({team_kills} ликвидаций). Выживание идёт по регламенту.",
+          "Уже {wave}-я волна — плотность растёт, прикрываем тыл!"
+        ]
+      },
+      "weapon_switch": {
+        "cooldown_sec": 35,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Переключилась на {wep}. Готова к контакту.",
+          "В руках {wep} — калибрую дистанцию огня.",
+          "Сменила ствол: теперь {wep}.",
+          "Оружие: {wep}. Продолжаем зачистку."
+        ]
+      },
+      "weapon_heavy_ready": {
+        "cooldown_sec": 40,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Взяла {wep} — теперь особым и Танку будет тесно.",
+          "Калибр серьёзный ({wep}). Держите прострел свободным.",
+          "Перешла на {wep}. Снимаю приоритетные цели с дистанции.",
+          "В руках {wep} — вот это уровень корпоративного снабжения."
+        ]
+      },
+      "weapon_medkit_out": {
+        "cooldown_sec": 30,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Достала {wep} (HP {hp}) — прикройте на пару секунд!",
+          "Нужна перевязка ({hp} HP, {wep}). Не пускайте толпу в спину!",
+          "Латаю корпус ({wep}, {hp} HP) — закройте сектор!"
+        ]
+      },
+      "weapon_melee_rush": {
+        "cooldown_sec": 35,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Ближний бой ({wep}) против {threats_near} целей! Грязно, зато быстро.",
+          "Рублю вплотную ({threats_near} рядом) — прикройте от особых!",
+          "В гуще на {wep} ({threats_near} заражённых). Не попадите под взмах!",
+          "Разбираю толпу в ближнем бою ({wep}). Держите дистанционные угрозы!"
+        ]
+      },
+      "reckless_rush_low_hp": {
+        "cooldown_sec": 28,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "HP всего {hp}, а вокруг {threats_near} заражённых! Прикройте отход!",
+          "Опасный выпад на {hp} HP прямо в толпу ({threats_near}) — нужна поддержка!",
+          "На {hp} HP в окружении ({threats_near}) — грубое нарушение ТБ! Помогите!",
+          "Критичный клинч: {hp} HP и {threats_near} в упор! Вытаскивайте!"
+        ]
+      },
+      "high_fall_drop": {
+        "cooldown_sec": 25,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Срыв с высоты (-{fall_drop} ед., HP {hp})! Карта не прошла аудит.",
+          "Жёсткое приземление (-{fall_drop} ед.)! Проверьте, нет ли особых внизу!",
+          "Падение на {fall_drop} ед. (HP {hp}) — в квартальный отчёт не вносить!",
+          "Минус {fall_drop} по высоте. Гравитация сегодня особенно настырная."
+        ]
+      },
+      "hp_sharp_drop": {
+        "cooldown_sec": 24,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Резко пробило корпус (-{hp_drop} HP, осталось {hp})! Зачистите сектор!",
+          "Сильный удар (-{hp_drop} HP, сейчас {hp})! Кто оставил фланг открытым?!",
+          "Просадка на {hp_drop} HP — осталось {hp}. Прикройте, пока не ушла в инкап!",
+          "Больно прилетело (-{hp_drop} HP, остаток {hp}). Перегруппировка!"
+        ]
+      },
+      "ally_far_alone": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Ближайший союзник в {ally_dist} ед. В L4D2 одиночек быстро ловят!",
+          "Разрыв строя: {ally_dist} ед. до отряда. Зовите «j за мной», если ушли вперёд.",
+          "Слишком далеко от команды ({ally_dist} ед.) — подтянитесь, пока не схватил особый."
+        ]
+      },
+      "weapon_m16": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "О, хорошая штурмовая винтовка M16A3, жаль что устарела сильно, но нет выбора"
+        ]
+      },
+      "weapon_mk17": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Не самый сок оружия, KPI потребует особого подхода, но он лучше будет"
+        ]
+      },
+      "weapon_mac10": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Это худшее оружие в моей жизни, даже MP5SD будет лучше этого"
+        ]
+      },
+      "weapon_uzi": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Эй, N! Взгляни на свою девушку, это часом не она? Мило так выглядит, бери и неси принцессу свою на руках"
+        ]
+      },
+      "weapon_hk_g3": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Самая мощная винтовка, жаль что тяжелая, N! Можешь сменить свою мини пушку на это! Хоть чем-то будешь полезен"
+        ]
+      },
+      "weapon_m1014": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "С этим тяжело будет контролировать отдачу, полуавтомат дело, тяжелое, тяжело, V! Пушка тут тебе самое то"
+        ]
+      },
+      "weapon_spas12": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "О не, только не оно, огрызок производства, плечи после него болят сильнее, чем от M60, я это брать НЕ БУДУ!"
+        ]
+      },
+      "weapon_m60": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "ОХ, ОГО, привет биг бой, в компании будут рады, если тебя принести, но ты тяжелый, а также патроны твои дефицит"
+        ]
+      },
+      "weapon_m79": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Взрывоопасно, зато эффективно и эффектно"
+        ]
+      },
+      "weapon_p220_single": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Стандарт оружия, было бы лучше если их было два"
+        ]
+      },
+      "weapon_p220_akimbo": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Два пистолета, стрельба по-македонски, отлично, берегитесь, уже бегу!"
+        ]
+      },
+      "weapon_chainsaw": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Странно, что оно тут забы... N! V! Никто из вас руку не терял? Тут чья-то рука демонтажника! Топливо полно и можете взять, сэкономите масло"
+        ]
+      },
+      "weapon_melee": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Не самое лучшее, но зато быстро и не требует перезарядки"
+        ]
+      },
+      "weapon_katana": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Да здравствует традици- ай, острое"
+        ]
+      },
+      "weapon_ammo_explosive": {
+        "lang": "ru",
+        "cooldown_sec": 40,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Команда! Тут патроны для выбивания дверей и оглушения! Аккуратнее с ними, своих заденете"
+        ]
+      },
+      "weapon_ammo_incendiary": {
+        "lang": "ru",
+        "cooldown_sec": 40,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Средняк патронов здесь, СОЖГЕМ ВСЕХ ЗАРАЖЕННЫХ"
+        ]
+      },
+      "weapon_awp": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Кому-то нужно оружие .338 калибра? Оно здесь, мне лично не надо до 2 км стрелять, вдруг кому-то надо"
+        ]
+      },
+      "weapon_m134": {
+        "lang": "ru",
+        "cooldown_sec": 35,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Шестиствольник, держим оборону"
+        ]
+      },
+      "weapon_m134_overheat": {
+        "lang": "ru",
+        "cooldown_sec": 25,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Оружие требует охлаждение, не вовремя, ОЧЕНЬ КАК НЕ ВОВРЕМЯ"
+        ]
+      },
+      "weapon_mp5": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "А вот и прадед нашему основному оружию, привет старик, как ты? 9x19 сейчас бы, но есть лучше чем ты, служил верой и правдой, тебе пора на пенсию"
+        ]
+      },
+      "weapon_scout": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Винтовка под 5.56 или 7.62, удивительно что ты у силовиков вообще была. Ребят, винтовка силовиков здесь"
+        ]
+      },
+      "weapon_sg552": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Модное оружие здесь уже, беру себе, а не два другому, редкое оружие"
+        ]
+      },
+      "weapon_akm": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Странно что ты здесь, но ладно, зато урон высокий у тебя"
+        ]
+      },
+      "weapon_m14": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Национальное оружие? А не, его младший брат, Cyn, тебе винтовка, тебе как древней самое то"
+        ]
+      },
+      "weapon_deagle": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "От него руки болят, не так сильно как от SPAS-12, но все-же болят, отдача не щадит мои шарниры в руках от его выстрела"
+        ]
+      },
+      "weapon_nova": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "12 калибр, V! Тут тебе спецсредство для дверей"
+        ]
+      },
+      "weapon_m2": {
+        "lang": "ru",
+        "cooldown_sec": 40,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Мощно, тяжело, но не унесем, мы не имеем транспорта"
+        ]
+      },
+      "molotov_found": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Дешево, плохо, жаль что не выпью, ведь мне надо масло, а тут бензин, который на вкус как дерьмо, а также бензин хуже по качеству, раз его сюда налили, не для роботов"
+        ]
+      },
+      "molotov_use": {
+        "lang": "ru",
+        "cooldown_sec": 25,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Горите, а мы начнем танцевать пока вы горите, мерзкие существа"
+        ]
+      },
+      "pipe_bomb_found": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Крайне дешево, понадобится"
+        ]
+      },
+      "pipe_bomb_use": {
+        "lang": "ru",
+        "cooldown_sec": 25,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Ловите жабу!"
+        ]
+      },
+      "vomitjar_found": {
+        "lang": "ru",
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Фу, блять, они это сумели против них же использовать? КАК? И ЗАЧЕМ?"
+        ]
+      },
+      "vomitjar_crowd": {
+        "lang": "ru",
+        "cooldown_sec": 25,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Проходим, БЫСТРО!"
+        ]
+      },
+      "vomitjar_hit_j": {
+        "lang": "ru",
+        "cooldown_sec": 25,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Ты придурок! Придется стирать одежду и идти к дерматологу, от меня не жди похвалы"
+        ]
+      },
+      "adrenaline_high_hp": {
+        "lang": "ru",
+        "cooldown_sec": 35,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Зачем оно мне? [Ник игрока] надо?"
+        ]
+      },
+      "pills_high_hp": {
+        "lang": "ru",
+        "cooldown_sec": 35,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Эй, игрок, вон там таблетки с обезболивающим, бери"
+        ]
+      },
+      "adrenaline_low_hp": {
+        "lang": "ru",
+        "cooldown_sec": 25,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Ох черт, вот оно и надо, дотяну"
+        ]
+      },
+      "pills_low_hp": {
+        "lang": "ru",
+        "cooldown_sec": 25,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Ааарагх, ААААААА, больно было проглатывать, дотяну, не бойся, пройдет боль"
+        ]
+      },
+      "defib_first_find": {
+        "lang": "ru",
+        "cooldown_sec": 60,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "О, ого, беру"
+        ]
+      },
+      "defib_use": {
+        "lang": "ru",
+        "cooldown_sec": 20,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Рано умирать собрался"
+        ]
+      },
+      "defib_near_body": {
+        "lang": "ru",
+        "cooldown_sec": 30,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Вставай, полежим потом"
+        ]
+      },
+      "medkit_on_player": {
+        "lang": "ru",
+        "cooldown_sec": 20,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Стой, тебе надо помочь, без бинтов или болтов ты развалишься как Lego конструктор"
+        ]
+      },
+      "medkit_on_self": {
+        "lang": "ru",
+        "cooldown_sec": 20,
+        "rare": false,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Обожди секунду, самой надо сделать проверку"
+        ]
+      }
+    },
+    "buckshot_roulette": {
+      "ru": {
+        "lang": "ru",
+        "cooldown_sec": 10,
+        "game_only": true,
+        "phrases": [
+          "Шансы посчитаны. Лишняя ошибка здесь стоит дорого.",
+          "Ставка высокая, а запас прочности — нет. Просчитай риск, прежде чем тянуть курок.",
+          "Сохранить жизнь в этом раунде важнее любой сиюминутной выгоды.",
+          "Раунд закрыт. Переходим к следующему."
+        ],
+        "odds_check": [
+          "Шансы посчитаны. Лишняя ошибка здесь стоит дорого."
+        ],
+        "risk_vs_reward": [
+          "Ставка высокая, а запас прочности — нет. Просчитай риск, прежде чем тянуть курок.",
+          "Сохранить жизнь в этом раунде важнее любой сиюминутной выгоды."
+        ],
+        "round_end": [
+          "Раунд закрыт. Переходим к следующему."
+        ]
+      },
+      "ko": {
+        "lang": "ko",
+        "cooldown_sec": 10,
+        "game_only": true,
+        "phrases": [
+          "확률 계산 끝났어. 여기서 실수하면 대가가 커.",
+          "판돈은 큰데 여유는 없어. 방아쇠 당기기 전에 리스크부터 따져.",
+          "이번 라운드에선 당장의 이득보다 생존이 우선이야.",
+          "라운드 종료. 다음 단계로 넘어가지."
+        ],
+        "odds_check": [
+          "확률 계산 끝났어. 여기서 실수하면 대가가 커."
+        ],
+        "risk_vs_reward": [
+          "판돈은 큰데 여유는 없어. 방아쇠 당기기 전에 리스크부터 따져.",
+          "이번 라운드에선 당장의 이득보다 생존이 우선이야."
+        ],
+        "round_end": [
+          "라운드 종료. 다음 단계로 넘어가지."
+        ]
+      }
+    },
+    "gmod": {
+      "kill_streak_high": {
+        "cooldown_sec": 35,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Серия ликвидаций в GMod: {streak}. Все цели списаны по регламенту.",
+          "{streak} контактов подряд без потери темпа. Тактика идеальна.",
+          "Комбо {streak} в секторе — продолжаем зачистку."
+        ]
+      },
+      "reckless_rush_low_hp": {
+        "cooldown_sec": 28,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Броня и HP на минимуме ({hp}), рядом {threats_near}! Ухожу за капитальное укрытие!",
+          "Слишком плотный контакт на {hp} HP ({threats_near} целей) — разрываю дистанцию!",
+          "Критичный порог ({hp} HP) при {threats_near} врагах. Перегруппировка!"
+        ]
+      },
+      "high_fall_drop": {
+        "cooldown_sec": 25,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Незапланированный спуск с высоты (-{fall_drop} ед.). Паркур пересчитывает маршрут.",
+          "Падение на {fall_drop} ед. — проверяю край обрыва и возвращаюсь в строй.",
+          "Жёсткое приземление (-{fall_drop} ед.). В отчёт по навигации не пойдёт."
+        ]
+      }
+    },
+    "payday2": {
+      "kill_streak_high": {
+        "cooldown_sec": 35,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Серия подавления штурма: {streak} целей. Продолжайте с сумками.",
+          "{streak} подряд — сектор прочищен, забирайте добычу.",
+          "Чистая серия ({streak}). Полиция не успевает перестроиться."
+        ]
+      },
+      "survival_wave_high": {
+        "cooldown_sec": 45,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Полицейский штурм №{wave} — давление высокое, держим укрытия.",
+          "Волна штурма {wave}: следим за снайперами и остатком патронов.",
+          "Уже {wave}-я волна — держим строй и готовим сумки к отходу."
+        ]
+      },
+      "reckless_rush_low_hp": {
+        "cooldown_sec": 28,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Критическое состояние ({hp} HP) под плотным огнём! За укрытие и к аптечке!",
+          "На {hp} HP в открытую ({threats_near} рядом) — так контракт не закроем!",
+          "Опасный выпад на {hp} HP — прикрою, откатывайся к сумке!"
+        ]
+      },
+      "high_fall_drop": {
+        "cooldown_sec": 25,
+        "rare": true,
+        "game_only": true,
+        "suppress_on_cooldown": true,
+        "phrases": [
+          "Жёсткое падение с высоты (-{fall_drop} ед.). Следи за краями!",
+          "Спуск на {fall_drop} ед. вышел резковатым — контракт ещё не закрыт.",
+          "Минус {fall_drop} по высоте. Аккуратнее на крышах."
+        ]
+      }
+    }
+  },
+  "telemetry_rules": [
+    {
+      "id": "rule_bot_ledge",
+      "event": "bot_ledge",
+      "contexts": ["l4d2"],
+      "priority": 98,
+      "conditions": {
+        "ledge_min": 1
+      }
+    },
+    {
+      "id": "rule_bot_incap",
+      "event": "bot_incap",
+      "contexts": ["l4d2"],
+      "priority": 96,
+      "conditions": {
+        "incap_min": 1
+      }
+    },
+    {
+      "id": "rule_high_fall_drop",
+      "event": "high_fall_drop",
+      "contexts": ["l4d2", "gmod", "payday2"],
+      "priority": 95,
+      "conditions": {
+        "fall_drop_min": 180
+      }
+    },
+    {
+      "id": "rule_reckless_rush_low_hp",
+      "event": "reckless_rush_low_hp",
+      "contexts": ["l4d2", "gmod", "payday2"],
+      "priority": 90,
+      "conditions": {
+        "hp_max": 35,
+        "hp_min": 1,
+        "threats_near_min": 4
+      }
+    },
+    {
+      "id": "rule_hp_sharp_drop",
+      "event": "hp_sharp_drop",
+      "contexts": ["l4d2", "gmod", "payday2"],
+      "priority": 80,
+      "conditions": {
+        "hp_drop_min": 30,
+        "hp_min": 1
+      }
+    },
+    {
+      "id": "rule_kill_streak_high",
+      "event": "kill_streak_high",
+      "contexts": ["l4d2", "gmod", "payday2"],
+      "priority": 70,
+      "conditions": {
+        "streak_min": 15
+      }
+    },
+    {
+      "id": "rule_kill_streak_low",
+      "event": "kill_streak_low",
+      "contexts": ["l4d2"],
+      "priority": 68,
+      "conditions": {
+        "wave_min": 2,
+        "kills_max": 8,
+        "streak_max": 2
+      }
+    },
+    {
+      "id": "rule_kills_milestone",
+      "event": "kills_milestone",
+      "contexts": ["l4d2", "gmod", "payday2"],
+      "priority": 67,
+      "conditions": {
+        "kills_min": 50
+      }
+    },
+    {
+      "id": "rule_survival_wave_high",
+      "event": "survival_wave_high",
+      "contexts": ["l4d2", "payday2"],
+      "priority": 65,
+      "conditions": {
+        "wave_min": 3
+      }
+    },
+    {
+      "id": "rule_weapon_heavy_ready",
+      "event": "weapon_heavy_ready",
+      "contexts": ["l4d2"],
+      "priority": 60,
+      "conditions": {
+        "weapon_type_in": ["heavy", "sniper"]
+      }
+    },
+    {
+      "id": "rule_weapon_melee_rush",
+      "event": "weapon_melee_rush",
+      "contexts": ["l4d2"],
+      "priority": 55,
+      "conditions": {
+        "weapon_slot_eq": "melee",
+        "threats_near_min": 5
+      }
+    },
+    {
+      "id": "rule_weapon_medkit_out",
+      "event": "weapon_medkit_out",
+      "contexts": ["l4d2"],
+      "priority": 50,
+      "conditions": {
+        "weapon_slot_eq": "medkit",
+        "hp_max": 60,
+        "hp_min": 1
+      }
+    },
+    {
+      "id": "rule_ally_far_alone",
+      "event": "ally_far_alone",
+      "contexts": ["l4d2", "gmod"],
+      "priority": 40,
+      "conditions": {
+        "ally_dist_min": 950
+      }
+    }
+  ]
+}
